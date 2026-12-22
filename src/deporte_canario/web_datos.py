@@ -5,6 +5,7 @@ import duckdb
 import numpy as np
 import pandas as pd
 
+from . import derbi, dibujos
 from .clasificacion import ordenar
 from .config import BASE, BRONZE, GOLD, RAIZ, etiqueta
 from .metricas import resumen
@@ -108,9 +109,12 @@ def exportar() -> dict:
             distribucion={e: dict(puesto=[[int(a), b] for a, b in g[g.tipo == "puesto"][["valor", "probabilidad"]].to_numpy()],
                                   puntos=[[int(a), b] for a, b in g[g.tipo == "puntos"][["valor", "probabilidad"]].to_numpy()])
                           for e, g in di.groupby("equipo_id")},
+            derbi=derbi.datos(con), camisetas=sorted(dibujos.generar()),
             validacion=resumen())
     d = _limpio(d)
     WEB.mkdir(exist_ok=True)
     (WEB / "datos.js").write_text("window.DATOS=" + json.dumps(d, ensure_ascii=False, separators=(",", ":")) + ";\n",
                                   encoding="utf-8", newline="\n")
+    fuerzas = (GOLD / "fuerzas.json").read_text(encoding="utf-8").strip()
+    (WEB / "fuerzas.js").write_text(f"window.FUERZAS={fuerzas};\n", encoding="utf-8", newline="\n")
     return d

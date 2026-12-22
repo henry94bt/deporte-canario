@@ -40,3 +40,30 @@ tr.yo td{font-weight:600;background:#FBEBD0}.texto td,.texto th{text-align:left;
 footer{border-top:1px solid var(--linea);font-size:.86rem;color:var(--suave);padding-block:1.5rem 2.5rem}
 @media(max-width:40rem){figure{margin-inline:-.6rem;padding-inline:.8rem}.fichas div{padding-right:.6rem}}
 @media print{nav,.filtros,figure button{display:none}}
+/* Portada, derbi y dibujos */
+.cartel{background:var(--tinta);color:var(--fondo);position:relative;overflow:hidden}
+.cartel .caja{padding-block:2.6rem 2rem;position:relative}
+.cartel h1{color:var(--fondo);max-width:18ch}.cartel .entrada{color:#C9D8DA}.cartel a{color:var(--ocre-luz)}
+.cartel .campo{position:absolute;right:-6rem;top:-5rem;width:34rem;opacity:.13;pointer-events:none}
+.cartel svg text{fill:#C9D8DA}.cartel svg .fuerte{fill:#fff}.cartel .zona:hover{fill:rgba(255,255,255,.07)}
+.cartel .pie-graf{font-size:.8rem;color:#C9D8DA;margin:.6rem 0 0;max-width:none}
+.duelo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;text-align:center;margin:1.4rem 0 1rem}
+.duelo img{width:clamp(4.5rem,18vw,9rem);height:auto;display:block;margin:0 auto .4rem}
+.duelo b{display:block;font-size:clamp(2.2rem,9vw,4.4rem);line-height:1;font-weight:600}.duelo span{font-size:.92rem}
+.reparto{display:flex;gap:2px;height:2.6rem;margin:1rem 0 .4rem}.reparto div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;min-width:2.6rem}
+.reparto div:first-child{border-radius:4px 0 0 4px}.reparto div:last-child{border-radius:0 4px 4px 0}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:1rem;margin:1.4rem 0}
+.tarjeta{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:1.1rem;color:var(--tinta);text-decoration:none;display:flex;flex-direction:column}
+a.tarjeta:hover{border-color:var(--ocre);color:var(--tinta)}.tarjeta b{font-size:2.3rem;line-height:1.1;font-weight:600}.tarjeta strong{font-weight:600;margin:.5rem 0 .2rem;line-height:1.35}
+.tarjeta span{font-size:.9rem;color:var(--suave)}.tarjeta .dibujo{height:5.4rem;display:flex;align-items:flex-end;gap:.3rem;margin-bottom:.8rem}.tarjeta .dibujo img{height:100%}
+.gente{display:flex;flex-wrap:wrap;gap:.2rem;margin:.5rem 0 .3rem}.gente img{width:2rem;height:2rem}.gente .no{filter:grayscale(1);opacity:.28}
+.grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.6rem}
+.mini{width:1.5rem;height:1.5rem;vertical-align:middle;margin-right:.45rem}
+.rivales{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.6rem,1fr));gap:.5rem;margin:1rem 0}
+.rivales button{font:inherit;font-size:.86rem;text-align:left;background:var(--papel);color:var(--tinta);border:1px solid var(--linea);border-radius:6px;padding:.45rem .55rem;cursor:pointer;display:flex;align-items:center;gap:.5rem;line-height:1.25}
+.rivales img{width:2rem;height:2rem;flex:none}.rivales small{display:block;color:var(--suave)}
+.rivales [data-r="G"]{background:#FBEBD0;border-color:var(--ocre)}.rivales [data-r="E"]{background:#E9ECEB;border-color:#7E8C8E}.rivales [data-r="P"]{background:#D9ECF0;border-color:var(--azul)}
+.acciones{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}.acciones button{font:inherit;font-size:.92rem;background:none;border:1px solid var(--tinta);color:var(--tinta);border-radius:4px;padding:.45rem .8rem;cursor:pointer}.acciones button:hover{background:var(--tinta);color:var(--fondo)}
+.mari{display:grid;grid-template-columns:1fr 7.5rem 1fr;gap:.35rem .6rem;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums}.mari .n{text-align:center;color:var(--suave)}
+.mari .l,.mari .r{display:flex;align-items:center;gap:.4rem}.mari .l{justify-content:flex-end}.mari i{display:block;height:1.1rem;min-width:2px}.mari .l i{background:var(--ocre);border-radius:4px 0 0 4px}.mari .r i{background:var(--azul);border-radius:0 4px 4px 0}
+@media(max-width:40rem){.mari{grid-template-columns:1fr 6rem 1fr}.duelo{gap:.3rem}}

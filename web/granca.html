@@ -10,7 +10,7 @@
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<header><div class="caja"><a class="marca" href="index.html">Deporte canario</a><nav aria-label="Secciones"><ul><li><a href="ud.html">UD Las Palmas</a></li><li><a href="granca.html" aria-current=page>Granca</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="asistencia.html">Asistencia</a></li><li><a href="metodologia.html">Metodología</a></li><li><a href="fuentes.html">Fuentes</a></li></ul></nav></div></header>
+<header><div class="caja"><a class="marca" href="index.html">Deporte canario</a><nav aria-label="Secciones"><ul><li><a href="derbi.html">Derbi</a></li><li><a href="ud.html">UD Las Palmas</a></li><li><a href="granca.html" aria-current=page>Granca</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="asistencia.html">Asistencia</a></li><li><a href="metodologia.html">Metodología</a></li><li><a href="fuentes.html">Fuentes</a></li></ul></nav></div></header>
 <main class="caja" id="contenido">
 
 <h1>Granca</h1>
@@ -22,14 +22,17 @@
 <h2>Comparador de jugadores, 2015-16</h2>
 <p>Es la única temporada con estadísticas por jugador que se pueden reutilizar. Son medias de la liga ACB.</p>
 <div class="filtros"><label>Jugador<select id="j-a"></select></label><label>Comparar con<select id="j-b"></select></label><label>Medida<select id="j-modo"><option value="p">Por partido</option><option value="40">Por 40 minutos</option></select></label></div>
-<div class="tabla" id="j-tabla"></div>
+<div class="mari" id="j-barras"></div>
 <p id="j-aviso" class="aviso" hidden></p>
+<h3>Todas las cifras</h3>
+<div class="tabla" id="j-tabla"></div>
 <p>Fuente: <a href="https://en.wikipedia.org/wiki/2015%E2%80%9316_CB_Gran_Canaria_season">Wikipedia</a> (CC BY-SA 4.0), consulta de diciembre de 2026. Las cifras por 40 minutos son cálculo propio: media dividida entre minutos y multiplicada por 40. La fuente no trae pérdidas.</p>
 <h2>Por qué no hay mapa de tiros</h2>
 <p>Las coordenadas de lanzamiento del Granca existen en la API de la EuroLeague, pero sus condiciones solo permiten usarlas para noticias o de forma privada y sin fines comerciales. Aquí no se simulan ni se aproximan.</p>
 </main>
-<footer><div class="caja"><p>Datos de la UD y del simulador al 22 de diciembre de 2026; de la Primera FEB, al 21 de diciembre de 2026. Datos derivados de Wikipedia bajo licencia CC BY-SA 4.0. Proyecto independiente, sin relación con los clubes ni con las ligas.</p></div></footer>
+<footer><div class="caja"><p>Datos de la UD y del simulador al 22 de diciembre de 2026; de la Primera FEB, al 21 de diciembre de 2026. Datos derivados de Wikipedia bajo licencia CC BY-SA 4.0. Proyecto independiente, sin relación con los clubes ni con las ligas. Las camisetas son dibujos propios con los colores de cada club, no sus escudos.</p></div></footer>
 <script src="datos.js"></script>
 <script src="app.js"></script>
+
 </body>
 </html>

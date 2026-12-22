@@ -9,7 +9,31 @@ from .backtest import PARAMETROS, cargar
 from .config import CONFIG, GOLD, SILVER, log
 
 N_SIM = 20_000
-MUESTRAS = 1_000      # juegos de fuerzas distintos entre los que se reparten las simulaciones
+MUESTRAS = 4_000      # juegos de fuerzas distintos entre los que se reparten las simulaciones
+
+
+def _derbis(a, semilla: int) -> None:
+    """Probabilidad de cada marcador en los dos UD–Tenerife, promediando la incertidumbre."""
+    b, filas = modelo.muestrear(a, MUESTRAS, semilla), []
+    for local, visitante in (("las-palmas", "tenerife"), ("tenerife", "las-palmas")):
+        lam, mu = a.tasas([a.equipos[local]], [a.equipos[visitante]], False, b)
+        m = modelo.matriz_marcadores(lam, mu, a.rho).mean((0, 1))
+        filas += [dict(local_id=local, visitante_id=visitante, gl=i, gv=j, prob=m[i, j])
+                  for i in range(len(m)) for j in range(len(m))]
+    pd.DataFrame(filas).to_parquet(GOLD / "derbi_pronostico.parquet", index=False)
+
+
+def _fuerzas(a, liga, eq, sanciones, semilla: int, juegos: int = 400) -> None:
+    """Lo que necesita el simulador de la web para repetir la liga en el navegador."""
+    b = modelo.muestrear(a, juegos, semilla)
+    k, n, pos = np.array([a.equipos[e] for e in eq]), len(a.equipos), {e: i for i, e in enumerate(eq)}
+    ataque, defensa = b[:, 5:5 + n][:, k], b[:, 5 + n:][:, k]
+    r = lambda x: np.round(x, 3).tolist()
+    salida = dict(equipos=eq, filiales=[e in modelo.FILIALES for e in eq], sanciones=sanciones.tolist(), rho=a.rho,
+                  base=r(b[:, 1]), casa=r(b[:, 2]), ataque=r(ataque), defensa=r(defensa),
+                  jugados=[[pos[f.local_id], pos[f.visitante_id], int(f.pl), int(f.pv)] for f in liga[liga.jugado].itertuples()],
+                  pendientes=[[pos[f.local_id], pos[f.visitante_id]] for f in liga[~liga.jugado].itertuples()])
+    (GOLD / "fuerzas.json").write_text(json.dumps(salida, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
 
 
 def proyectar(n_sim: int = N_SIM, semilla: int = 2026) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -37,6 +61,8 @@ def proyectar(n_sim: int = N_SIM, semilla: int = 2026) -> tuple[pd.DataFrame, pd
             dist.append(dict(equipo_id=e, tipo="puesto", valor=q_, probabilidad=c / n_sim))
         for v, c in zip(*np.unique(puntos[:, k], return_counts=True)):
             dist.append(dict(equipo_id=e, tipo="puntos", valor=int(v), probabilidad=c / n_sim))
+    _derbis(a, semilla)
+    _fuerzas(a, liga, eq, sanciones, semilla)
     r, d = pd.DataFrame(filas), pd.DataFrame(dist)
     r.to_parquet(GOLD / "proyeccion_equipos.parquet", index=False)
     d.to_parquet(GOLD / "proyeccion_distribucion.parquet", index=False)

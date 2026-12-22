@@ -2,6 +2,8 @@
 
 La UD Las Palmas y el CB Gran Canaria en datos: de las fuentes abiertas a una web, pasando por una base DuckDB y un simulador de la clasificación con su error medido.
 
+![Portada: treinta años de la UD, temporada a temporada](docs/img/portada.png)
+
 **Hecho con:** Python, SQL, DuckDB, pandas, NumPy, SciPy, Parquet y pytest. La web es HTML, CSS y JavaScript sin dependencias.
 
 ## Qué hay
@@ -9,10 +11,22 @@ La UD Las Palmas y el CB Gran Canaria en datos: de las fuentes abiertas a una we
 | | |
 |---|---|
 | Datos | 29.974 partidos de Primera, Segunda, ACB y Primera FEB, cada uno con su procedencia |
+| Derbi canario | Los 30 UD–Tenerife de liga desde 1999-00, el próximo, y los 23 Granca–Canarias |
 | UD | Rendimiento desde 1996-97, rachas, casa y fuera, jornada a jornada, jugadores nacidos en Canarias |
 | Granca | Rendimiento desde 2014-15 y comparador de jugadores de la 2015-16 |
 | Simulador | Montecarlo de la Segunda 2026-27, validado con ocho temporadas |
 | Asistencia | 119 partidos de la UD con cifra publicada |
+
+## Lo que cuentan los datos
+
+| | |
+|---|---|
+| ![El derbi canario, casi en tablas](reports/graficos/0-derbi-canario.png) | ![Nacidos en Canarias en la plantilla de la UD](reports/graficos/1-nacidos-en-canarias.png) |
+| ![El Granca dejó de ganar en casa](reports/graficos/2-granca-en-casa.png) | ![Cuánto falla el modelo](reports/graficos/5-cuanto-falla-el-modelo.png) |
+
+El simulador deja probar resultados: qué pasa si la UD gana los dos derbis, por ejemplo.
+
+![Simulador: ¿y si la UD gana los dos derbis?](docs/img/simulador.png)
 
 Los resultados y sus límites están en el [informe ejecutivo](reports/informe_ejecutivo.md).
 
@@ -39,7 +53,7 @@ Los originales van en `data/bronze`, así que no hace falta descargar nada. Para
 |---|---|
 | `deporte-canario ingesta` | Descarga solo lo que falte |
 | `deporte-canario ingesta --actualizar` | Vuelve a pedir la temporada en curso. Después: `construir`, `proyeccion` y `web` |
-| `deporte-canario graficos` | Los cinco PNG de `reports/graficos`. Antes: `playwright install chromium` |
+| `deporte-canario graficos` | Los PNG de `reports/graficos`. Antes: `playwright install chromium` |
 
 En Windows, si salen mal las tildes en la consola, pon `PYTHONUTF8=1`.
 

@@ -1,3 +1,8 @@
 * text=auto eol=lf
 data/bronze/** -text
 *.parquet binary
+# Barra de lenguajes de GitHub: cuenta el SQL y no lo que genera el código.
+*.sql linguist-detectable
+web/*.html linguist-generated
+web/datos.js linguist-generated
+web/fuerzas.js linguist-generated

@@ -10,7 +10,7 @@
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<header><div class="caja"><a class="marca" href="index.html">Deporte canario</a><nav aria-label="Secciones"><ul><li><a href="ud.html">UD Las Palmas</a></li><li><a href="granca.html">Granca</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="asistencia.html" aria-current=page>Asistencia</a></li><li><a href="metodologia.html">Metodología</a></li><li><a href="fuentes.html">Fuentes</a></li></ul></nav></div></header>
+<header><div class="caja"><a class="marca" href="index.html">Deporte canario</a><nav aria-label="Secciones"><ul><li><a href="derbi.html">Derbi</a></li><li><a href="ud.html">UD Las Palmas</a></li><li><a href="granca.html">Granca</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="asistencia.html" aria-current=page>Asistencia</a></li><li><a href="metodologia.html">Metodología</a></li><li><a href="fuentes.html">Fuentes</a></li></ul></nav></div></header>
 <main class="caja" id="contenido">
 
 <h1>Quién va al Estadio</h1>
@@ -18,16 +18,17 @@
 <figure id="as-temporada"><h3>Espectadores por partido de liga en casa</h3><p class="sub">Mediana de cada temporada, contando solo los partidos con cifra.</p><div class="lienzo"></div><figcaption><span>Fuente: <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
 <div class="aviso"><p>Son las cifras publicadas. La fuente no aclara si cuentan personas en la grada o entradas y abonos. La 2020-21 se jugó a puerta cerrada, y en 2019-20 y 2021-22 hubo partidos sin público o con aforo limitado. Faltan 2018-19, 2022-23 y las dos últimas.</p></div>
 <h2>Solo en Primera</h2>
-<p>Las tablas siguientes usan las cinco temporadas de Primera, que son las más completas. Un grupo con pocos partidos depende de qué rival tocó ese día.</p>
-<h3>Por rival</h3><p>Rivales con al menos tres partidos.</p><div class="tabla" id="as-rival"></div>
-<h3>Por día</h3><div class="tabla" id="as-dia"></div>
-<h3>Por hora de inicio</h3><p>Hora peninsular. En Canarias, una menos.</p><div class="tabla" id="as-hora"></div>
+<p>Los gráficos siguientes usan las cinco temporadas de Primera, que son las más completas. Un grupo con pocos partidos depende de qué rival tocó ese día.</p>
+<figure id="as-rival"><h3>Por rival</h3><p class="sub">Mediana de espectadores y, entre paréntesis, partidos. Rivales con al menos tres.</p><div class="lienzo"></div><figcaption><span>Fuente: <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<figure id="as-dia"><h3>Por día de la semana</h3><p class="sub">Mediana de espectadores y, entre paréntesis, partidos.</p><div class="lienzo"></div><figcaption><span>Fuente: <a href="https://github.com/openfootball/espana">openfootball</a> (CC0) y <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<figure id="as-hora"><h3>Por hora de inicio</h3><p class="sub">Mediana de espectadores y, entre paréntesis, partidos. Hora peninsular; en Canarias, una menos.</p><div class="lienzo"></div><figcaption><span>Fuente: <a href="https://github.com/openfootball/espana">openfootball</a> (CC0) y <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
 <p>Fuente: asistencia, <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0); día y hora, <a href="https://github.com/openfootball/espana">openfootball</a> (CC0). Datos al 22 de diciembre de 2026.</p>
 <h2>Lo que no se puede afirmar</h2>
 <p>Que un día o una hora atraigan más público. El calendario no se reparte al azar: los rivales grandes suelen jugar en ciertas franjas, y aquí no hay partidos suficientes para separar los efectos.</p>
 </main>
-<footer><div class="caja"><p>Datos de la UD y del simulador al 22 de diciembre de 2026; de la Primera FEB, al 21 de diciembre de 2026. Datos derivados de Wikipedia bajo licencia CC BY-SA 4.0. Proyecto independiente, sin relación con los clubes ni con las ligas.</p></div></footer>
+<footer><div class="caja"><p>Datos de la UD y del simulador al 22 de diciembre de 2026; de la Primera FEB, al 21 de diciembre de 2026. Datos derivados de Wikipedia bajo licencia CC BY-SA 4.0. Proyecto independiente, sin relación con los clubes ni con las ligas. Las camisetas son dibujos propios con los colores de cada club, no sus escudos.</p></div></footer>
 <script src="datos.js"></script>
 <script src="app.js"></script>
+
 </body>
 </html>

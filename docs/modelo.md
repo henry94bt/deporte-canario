@@ -3,10 +3,12 @@
 ## Qué hace
 
 1. Estima el ataque y la defensa de cada equipo con los goles de la temporada en curso y de las tres anteriores. Cada temporada hacia atrás pesa la mitad. Es una regresión de Poisson penalizada, con ventaja de campo y corrección de Dixon y Coles.
-2. Juega los partidos que faltan 20.000 veces, con 1.000 juegos de fuerzas distintos dentro de su margen de error.
+2. Juega los partidos que faltan 20.000 veces, con 4.000 juegos de fuerzas distintos dentro de su margen de error.
 3. Ordena cada clasificación con los desempates españoles y juega el playoff con las mismas fuerzas.
 
 **Supuestos del playoff:** ida y vuelta, prórroga y, si sigue el empate, pasa el mejor clasificado. Los filiales no suben.
+
+**En la web,** el apartado «¿Y si…?» repite la liga en el navegador (`web/escenarios.js`) con 400 juegos de fuerzas y 4.000 simulaciones. Un test comprueba que da lo mismo que Python, con un margen de dos puntos.
 
 ## Cómo se validó
 
@@ -40,5 +42,16 @@ Error medio en los puntos finales, en Segunda:
 - **En Primera, tras la jornada 30,** acierta el puesto peor que las referencias sencillas (1,27 puestos de error frente a 1,19 a 1,24).
 - No conoce lesiones, fichajes ni cambios de entrenador.
 - En la Segunda 2025-26, desde noviembre, las fechas son las previstas en el calendario.
+
+## Comparación con otros
+
+| | StatsUltra | FootballProbs | Este proyecto |
+|---|---|---|---|
+| Método | Modelo propio con goles esperados | Elo y Montecarlo | Poisson y Montecarlo |
+| UD: playoff y ascenso | 12 % y 1 % (22-12-2026) | No consultado | 21 % y 6 % (22-12-2026) |
+| UD–Tenerife del 3 de enero: gana la UD, empate, Tenerife | 48, 28 y 24 % | No consultado | 52, 27 y 21 % |
+| Publica cuánto falla | No se encontró | No se encontró | Sí |
+
+[StatsUltra](https://statsultra.com/forecasts/la-liga-2/) da a la UD bastantes menos opciones. Usa goles esperados, que aquí no hay porque ninguna fuente abierta los tiene. No se puede saber todavía cuál acierta más: habrá que mirarlo en junio.
 
 La mezcla de modelo y Elo pareció algo mejor en Segunda, pero se vio con los datos de prueba. Hay que confirmarlo con una temporada nueva antes de usarla.

@@ -7,7 +7,7 @@ from .config import RAIZ, etiqueta, log
 from .web_datos import WEB, exportar
 
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
-PAGINAS = [("index.html", "Portada"), ("ud.html", "UD Las Palmas"), ("granca.html", "Granca"),
+PAGINAS = [("index.html", "Portada"), ("derbi.html", "Derbi"), ("ud.html", "UD Las Palmas"), ("granca.html", "Granca"),
            ("simulador.html", "Simulador"), ("asistencia.html", "Asistencia"),
            ("metodologia.html", "Metodología"), ("fuentes.html", "Fuentes")]
 WIKI = '<a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0)'
@@ -34,7 +34,28 @@ def figura(id_, titulo, sub, fuente) -> str:
             f'<figcaption><span>Fuente: {fuente}</span><button type="button">Ver tabla</button></figcaption></figure>')
 
 
-def pagina(archivo, titulo, descripcion, cuerpo, pie) -> None:
+CAMPO = ('<svg class="campo" viewBox="0 0 200 130" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><path d="M5 5H195V125H5Z'
+         'M100 5V125M5 35H35V95H5M195 35H165V95H195M5 50H15V80H5M195 50H185V80H195"/><circle cx="100" cy="65" r="18"/>'
+         '<path d="M35 53Q46 65 35 77M165 53Q154 65 165 77"/></svg>')
+DIBUJOS = "Las camisetas son dibujos propios con los colores de cada club, no sus escudos."
+
+
+def camiseta(equipo, alt="") -> str:
+    return f'<img src="img/camisetas/{equipo}.svg" alt="{alt}" width="100" height="100">'
+
+
+def balance(partidos) -> tuple[int, int, int]:
+    d = [p["mios"] - p["suyos"] for p in partidos]
+    return sum(x > 0 for x in d), sum(x == 0 for x in d), sum(x < 0 for x in d)
+
+
+def reparto(v, e, d, yo, rival) -> str:
+    t = "".join(f'<div style="flex:{k};background:{c}" title="{r}">{k}</div>' for k, c, r in
+                ((v, "#C46E14", f"Gana {yo}"), (e, "#66787B", "Empate"), (d, "#0080A0", f"Gana {rival}")) if k)
+    return f'<div class="reparto">{t}</div>'
+
+
+def pagina(archivo, titulo, descripcion, cuerpo, pie, cartel="", guiones=()) -> None:
     nav = "".join(f'<li><a href="{a}"{" aria-current=page" if a == archivo else ""}>{t}</a></li>'
                   for a, t in PAGINAS[1:])
     (WEB / archivo).write_text(f"""<!DOCTYPE html>
@@ -50,12 +71,13 @@ def pagina(archivo, titulo, descripcion, cuerpo, pie) -> None:
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header><div class="caja"><a class="marca" href="index.html">Deporte canario</a><nav aria-label="Secciones"><ul>{nav}</ul></nav></div></header>
-<main class="caja" id="contenido">
+{cartel}<main class="caja" id="contenido">
 {cuerpo}
 </main>
 <footer><div class="caja"><p>{pie}</p></div></footer>
 <script src="datos.js"></script>
 <script src="app.js"></script>
+{"".join(f'<script src="{g}"></script>' for g in guiones)}
 </body>
 </html>
 """, encoding="utf-8", newline="\n")
@@ -88,31 +110,72 @@ def generar() -> None:
     with (RAIZ / "config" / "excepciones_calidad.csv").open(encoding="utf-8", newline="") as f:
         dudas = [r for r in csv.DictReader(f) if r["clave"].startswith("acb-")]
     pie = (f"Datos de la UD y del simulador al {f_ud}; de la Primera FEB, al {f_feb}. Datos derivados de Wikipedia "
-           "bajo licencia CC BY-SA 4.0. Proyecto independiente, sin relación con los clubes ni con las ligas.")
+           "bajo licencia CC BY-SA 4.0. Proyecto independiente, sin relación con los clubes ni con las ligas. " + DIBUJOS)
     of_wk = f'<a href="https://github.com/openfootball/espana">openfootball</a> (CC0) y {WIKI}. Datos al {f_ud}'
     wk = f"{WIKI}. Datos al {f_ud}"
 
-    pagina("index.html", "Deporte canario: la UD y el Granca en datos",
-           "Análisis reproducible de la UD Las Palmas y del CB Gran Canaria con datos abiertos.", f"""
-<h1>La UD y el Granca, partido a partido</h1>
-<p class="entrada">Casi treinta temporadas de la UD Las Palmas y trece del CB Gran Canaria, con datos abiertos, código a la vista y los errores del modelo contados.</p>
-<h2>Tres hallazgos</h2>
-<ol>
-<li><b>La UD tiene cada vez menos jugadores nacidos en Canarias.</b> Eran el {n(can[0]["pct"])} % de la plantilla en {can[0]["etiqueta"]} y el {n(can[-1]["pct"])} % en {can[-1]["etiqueta"]}. <a href="ud.html#canarios">Ver el detalle</a>.</li>
-<li><b>El Granca bajó de la ACB el año en que dejó de ganar en casa.</b> Ganaba el {n(100 * casa_antes)} % de sus partidos como local desde {g_acb[0]["etiqueta"]}; en {baja["etiqueta"]} ganó {baja["casa_v"]} de {baja["casa_pj"]}. <a href="granca.html">Ver el detalle</a>.</li>
-<li><b>La Segunda es mucho más difícil de pronosticar que la Primera.</b> Saber cómo de fuertes son los equipos reduce el error de los pronósticos un {n(100 * grupo["Primera"]["mejora"] / grupo["Primera"]["brier_base"])} % en Primera y un {n(100 * seg["mejora"] / seg["brier_base"])} % en Segunda. <a href="simulador.html#error">Ver el detalle</a>.</li>
-</ol>
-<h2>Cómo va la UD</h2>
-<p>El {f_ud} era {hoy["puesto"]}.ª en Segunda, con {hoy["puntos"]} puntos en {hoy["pj"]} partidos. En {n(d["meta"]["simulaciones"])} simulaciones de lo que queda sube en el {pct(p["p_ascenso"])} y baja en el {pct(p["p_descenso"])}. Es una estimación y caduca con la jornada siguiente. <a href="simulador.html">Ver el simulador y cuánto falla</a>.</p>
-<h2>Secciones</h2>
+    x = d["derbi"]
+    dv, de, dd = balance(x["futbol"])
+    casa, fuera = [p_ for p_ in x["futbol"] if p_["en_casa"]], [p_ for p_ in x["futbol"] if not p_["en_casa"]]
+    cv, ce, cd = balance(casa)
+    fv, fe, fd = balance(fuera)
+    bv, _, bd = balance(x["baloncesto"])
+    goles, encajados = sum(p_["mios"] for p_ in x["futbol"]), sum(p_["suyos"] for p_ in x["futbol"])
+    pr_c = next(q for q in x["pronostico"] if q["local"] == "las-palmas")["p"]
+    pr_f = next(q for q in x["pronostico"] if q["local"] == "tenerife")["p"]
+    ida, vuelta = x["playoff"]
+    rtvc = "https://rtvc.es/fechas-derbi-canario-ud-las-palmas-cd-tenerife-temporada-2026-2027/"
+
+    pagina("index.html", "Deporte canario: la UD, el Granca y el derbi en datos",
+           "La UD Las Palmas, el CB Gran Canaria y el derbi canario, partido a partido y con datos abiertos.", f"""
+<h2>Lo que cuentan los datos</h2>
+<div class="tarjetas">
+<a class="tarjeta" href="derbi.html"><div class="dibujo">{camiseta("las-palmas")}{camiseta("tenerife")}</div><b>{dv}-{de}-{dd}</b><strong>El derbi canario, casi en tablas</strong><span>{dv} victorias de la UD, {de} empates y {dd} del Tenerife en liga desde {x["futbol"][0]["etiqueta"]}.</span></a>
+<a class="tarjeta" href="ud.html#canarios"><div class="gente" id="ca-ahora"></div><b>{n(can[-1]["pct"])} %</b><strong>Cada vez menos canarios en la UD</strong><span>Nacidos en Canarias en la plantilla de {can[-1]["etiqueta"]}. En {can[0]["etiqueta"]} eran el {n(can[0]["pct"])} %.</span></a>
+<a class="tarjeta" href="granca.html"><div class="dibujo">{camiseta("b-cb-gran-canaria")}</div><b>{baja["casa_v"]} de {baja["casa_pj"]}</b><strong>El Granca bajó el año en que dejó de ganar en casa</strong><span>Antes ganaba el {n(100 * casa_antes)} % de sus partidos como local en la ACB.</span></a>
+<a class="tarjeta" href="simulador.html"><div class="dibujo">{camiseta("las-palmas")}</div><b>{pct(p["p_ascenso"])}</b><strong>Opciones de subir de la UD</strong><span>Es {hoy["puesto"]}.ª con {hoy["puntos"]} puntos en {hoy["pj"]} partidos. Prueba qué pasa si gana los próximos.</span></a>
+</div>
+<h2>La Segunda es una lotería</h2>
+<p>Saber cómo de fuertes son los equipos reduce el error de los pronósticos un {n(100 * grupo["Primera"]["mejora"] / grupo["Primera"]["brier_base"])} % en Primera y un {n(100 * seg["mejora"] / seg["brier_base"])} % en Segunda. Por eso el simulador da probabilidades y cuenta <a href="simulador.html#error">cuánto se equivoca</a>.</p>
+<h2>Más</h2>
 <ul class="indice">
-<li><a href="ud.html">UD Las Palmas</a><br>Resultados, rachas, casa y fuera, y jugadores nacidos en Canarias.</li>
-<li><a href="granca.html">Granca</a><br>Rendimiento desde 2014-15 y comparador de jugadores de la 2015-16.</li>
-<li><a href="simulador.html">Simulador</a><br>Probabilidades de cada puesto y validación con ocho temporadas.</li>
 <li><a href="asistencia.html">Asistencia</a><br>Público en el Estadio de Gran Canaria, con sus huecos.</li>
 <li><a href="metodologia.html">Metodología</a><br>Qué se calcula, cómo y con qué controles.</li>
 <li><a href="fuentes.html">Fuentes y limitaciones</a><br>Qué se usa, qué se descartó y por qué.</li>
-</ul>""", pie)
+</ul>""", pie, cartel=f"""<div class="cartel">{CAMPO}<div class="caja">
+<h1>Treinta años de la UD, subida a subida</h1>
+<p class="entrada">Cada punto es una temporada. Cuanto más arriba, mejor acabó en el fútbol español.</p>
+<div id="po-escalera" data-titulo="Puesto de la UD Las Palmas en cada temporada, contando Primera y Segunda"></div>
+<p class="pie-graf">Primera y Segunda puestas una detrás de otra. El punto hueco es la temporada en curso. Fuente: {WIKI}. Datos al {f_ud}.</p>
+</div></div>
+""")
+
+    pagina("derbi.html", "El derbi canario en datos: UD Las Palmas y CD Tenerife",
+           "Todos los UD Las Palmas–CD Tenerife de liga desde 1999-00, el próximo derbi y el derbi de baloncesto.", f"""
+<h2>El próximo: 3 de enero de 2027</h2>
+<p>Se juega en el Estadio de Gran Canaria, según <a href="{rtvc}">RTVC</a>. El modelo da a la UD un {pct(pr_c[0])} de opciones de ganar, un {pct(pr_c[1])} al empate y un {pct(pr_c[2])} al Tenerife. En la vuelta, el 28 de marzo, lo ve igualado: {pct(pr_f[0])} para el Tenerife, {pct(pr_f[1])} para el empate y {pct(pr_f[2])} para la UD.</p>
+{figura("de-marcadores", "Los marcadores más probables", "Probabilidad de cada resultado en el derbi del Estadio de Gran Canaria. Más oscuro, más probable.", f"cálculo propio con marcadores de {wk}")}
+<div class="aviso"><p>En Segunda, este modelo acierta poco más que las frecuencias históricas. Es una orientación, no un pronóstico para apostar. Las fechas pueden cambiar. <a href="simulador.html#error">Cuánto se equivoca</a>.</p></div>
+<h2>Los {len(x["futbol"])} derbis, uno a uno</h2>
+{figura("de-tira", "Quién ganó cada derbi, y por cuánto", "Altura: diferencia de goles. C, en casa de la UD; F, en casa del Tenerife.", of_wk)}
+<p>En casa, la UD ganó {cv}, empató {ce} y perdió {cd}. En Tenerife ganó {fv}, empató {fe} y perdió {fd}. Entre los dos marcaron {goles + encajados} goles en {len(x["futbol"])} partidos: {goles} la UD y {encajados} el Tenerife.</p>
+<h2>El derbi del playoff, en 2022</h2>
+<div class="grupos"><div class="duelo">{camiseta("tenerife", "Tenerife")}<b>{ida["gl"]}-{ida["gv"]}</b>{camiseta("las-palmas", "UD Las Palmas")}</div><div class="duelo">{camiseta("las-palmas", "UD Las Palmas")}<b>{vuelta["gl"]}-{vuelta["gv"]}</b>{camiseta("tenerife", "Tenerife")}</div></div>
+<p>El Tenerife eliminó a la UD en la lucha por subir a Primera, el {fecha(ida["fecha"])} y el {fecha(vuelta["fecha"])}. No cuenta en el balance de arriba, que es solo de liga regular.</p>
+<h2>Quién quedó por encima</h2>
+<figure><h3>Los dos equipos en la escalera del fútbol español</h3><p class="sub">Primera y Segunda, una detrás de otra. Los huecos son años fuera de las dos categorías.</p><div class="leyenda"><span><i style="background:#C46E14"></i>UD Las Palmas</span><span><i style="background:#0080A0"></i>CD Tenerife</span></div><div id="de-escalera" data-titulo="Puesto de la UD Las Palmas y el CD Tenerife en cada temporada"></div><figcaption><span>Fuente: {wk}</span></figcaption></figure>
+<h2>El derbi de la canasta</h2>
+<div class="duelo"><div>{camiseta("b-cb-gran-canaria")}<b>{bv}</b><span>Granca</span></div><span>victorias en la ACB<br>desde {x["baloncesto"][0]["etiqueta"]}</span><div>{camiseta("b-cb-canarias")}<b>{bd}</b><span>CB Canarias</span></div></div>
+{figura("de-basket", "Granca y Canarias, diferencia de puntos en cada partido", "C, en casa del Granca; F, en casa del Canarias. Solo liga regular.", wk)}
+<p>Aquí no hay tablas: el Canarias ganó {bd} de {len(x["baloncesto"])}. Esta temporada no hay derbi de liga, porque el Granca juega en Primera FEB.</p>
+<h2>Qué partidos faltan</h2>
+<p>Solo está la liga regular de Primera y Segunda desde 1996-97 y la ACB desde 2014-15. <a href="https://en.wikipedia.org/wiki/Canary_Islands_derby">Wikipedia</a> cuenta 75 derbis oficiales de fútbol hasta enero de 2024, con copas y playoff: 28 de la UD, 26 empates y 21 del Tenerife.</p>""", pie, cartel=f"""<div class="cartel">{CAMPO}<div class="caja">
+<h1>El derbi canario</h1>
+<div class="duelo"><div>{camiseta("las-palmas")}<b>{dv}</b><span>UD Las Palmas</span></div><div><b>{de}</b><span>empates</span></div><div>{camiseta("tenerife")}<b>{dd}</b><span>CD Tenerife</span></div></div>
+{reparto(dv, de, dd, "la UD", "el Tenerife")}
+<p class="pie-graf">{len(x["futbol"])} partidos de liga entre {x["futbol"][0]["etiqueta"]} y {x["futbol"][-1]["etiqueta"]}. Fuente: {WIKI} y openfootball (CC0).</p>
+</div></div>
+""")
 
     pagina("ud.html", "UD Las Palmas en datos | Deporte canario",
            "Resultados, rachas y rendimiento de la UD Las Palmas en casa y fuera desde 1996-97.", f"""
@@ -136,6 +199,8 @@ def generar() -> None:
 {figura("ud-puesto", "Puesto en la clasificación", "Calculado con los desempates de LaLiga: puntos, enfrentamientos directos, diferencia y goles.", of_wk)}
 <h2 id="canarios">Jugadores nacidos en Canarias</h2>
 <p>Bajaron del {n(can[0]["pct"])} % de la plantilla en {can[0]["etiqueta"]} al {n(can[-1]["pct"])} % en {can[-1]["etiqueta"]}.</p>
+<div class="grupos"><div><h3>{can[0]["etiqueta"]}: {can[0]["nacidos_en_canarias"]} de {can[0]["con_lugar"]}</h3><div id="ca-antes"></div></div><div><h3>{can[-1]["etiqueta"]}: {can[-1]["nacidos_en_canarias"]} de {can[-1]["con_lugar"]}</h3><div id="ca-ahora"></div></div></div>
+<p>Cada camiseta es un jugador. En color, los nacidos en Canarias.</p>
 {figura("ud-canarios", "Parte de la plantilla nacida en Canarias", "Porcentaje de jugadores del primer equipo con lugar de nacimiento conocido.",
         f'plantillas de {WIKI} y lugar de nacimiento de <a href="https://www.wikidata.org/">Wikidata</a> (CC0). Consulta de diciembre de 2026')}
 <div class="aviso"><p>Mide presencia en la plantilla, no minutos: ninguna fuente con permiso de uso da los minutos por jugador. «Nacido en Canarias» deja fuera a quien se crio o se formó en las islas sin nacer en ellas. Falta la 2018-19, que no tiene plantilla documentada en la fuente, y las dos últimas temporadas.</p></div>""", pie)
@@ -151,8 +216,10 @@ def generar() -> None:
 <h2>Comparador de jugadores, 2015-16</h2>
 <p>Es la única temporada con estadísticas por jugador que se pueden reutilizar. Son medias de la liga ACB.</p>
 <div class="filtros"><label>Jugador<select id="j-a"></select></label><label>Comparar con<select id="j-b"></select></label><label>Medida<select id="j-modo"><option value="p">Por partido</option><option value="40">Por 40 minutos</option></select></label></div>
-<div class="tabla" id="j-tabla"></div>
+<div class="mari" id="j-barras"></div>
 <p id="j-aviso" class="aviso" hidden></p>
+<h3>Todas las cifras</h3>
+<div class="tabla" id="j-tabla"></div>
 <p>Fuente: <a href="https://en.wikipedia.org/wiki/2015%E2%80%9316_CB_Gran_Canaria_season">Wikipedia</a> (CC BY-SA 4.0), consulta de diciembre de 2026. Las cifras por 40 minutos son cálculo propio: media dividida entre minutos y multiplicada por 40. La fuente no trae pérdidas.</p>
 <h2>Por qué no hay mapa de tiros</h2>
 <p>Las coordenadas de lanzamiento del Granca existen en la API de la EuroLeague, pero sus condiciones solo permiten usarlas para noticias o de forma privada y sin fines comerciales. Aquí no se simulan ni se aproximan.</p>""", pie)
@@ -165,9 +232,17 @@ def generar() -> None:
 <div class="fichas" id="si-fichas"></div>
 {figura("si-puesto", "Probabilidad de acabar en cada puesto", "Liga regular. El playoff lo juegan del tercero al sexto.", f"cálculo propio con marcadores de {wk}")}
 {figura("si-puntos", "Puntos al final de la liga", "Probabilidad de cada total de puntos.", f"cálculo propio con marcadores de {wk}")}
+<h2 id="ysi">¿Y si…?</h2>
+<p>Elige resultados de la UD y mira cómo cambian sus opciones. Cada toque cambia el partido: gana, empata, pierde.</p>
+<div class="fichas" id="es-fichas"></div>
+<p id="es-texto" aria-live="polite"></p>
+<div class="acciones"><button type="button" id="es-derbis">Gana los dos derbis</button><button type="button" id="es-pierde">Pierde los dos derbis</button><button type="button" id="es-casa">Gana todo en casa</button><button type="button" id="es-nada">Empezar de nuevo</button></div>
+<div class="rivales" id="es-rivales"></div>
+<p>El cálculo se hace en tu navegador con 4.000 simulaciones, así que puede variar un punto respecto a las cifras de arriba.</p>
 <h2>Equipos que estaban igual</h2>
 <p>Desde 2012-13, {pre["casos"]} equipos de Segunda tenían entre {pre["puntos"] - pre["margen"]} y {pre["puntos"] + pre["margen"]} puntos tras la jornada {pre["jornada"]}. Acabaron con {n(pre["media"])} de media. {pre["entre_seis"]} quedaron entre los seis primeros, {pre["suben"]} subieron y {pre["bajan"]} bajaron. El modelo da a la UD algún punto más porque también cuenta sus temporadas anteriores.</p>
 <h2>Todos los equipos</h2>
+{figura("si-mapa", "Dónde puede acabar cada equipo", "Más oscuro, más probable. Las líneas separan el ascenso directo, el playoff y el descenso. La UD va enmarcada.", f"cálculo propio con marcadores de {wk}")}
 <div class="tabla" id="si-tabla"></div>
 <h2 id="error">Cuánto se equivoca</h2>
 <p>El modelo se probó con ocho temporadas que no se usaron para ajustarlo, de 2018-19 a 2025-26. Tras la jornada 19 de Segunda, falla de media en {n(seg19["mae_puntos_modelo"], 1)} puntos y {n(seg19["mae_puesto_modelo"], 1)} puestos por equipo. El margen de «8 de cada 10» acertó el {n(100 * seg19["cobertura_puntos_80"])} % de las veces.</p>
@@ -187,7 +262,7 @@ def generar() -> None:
 <h3>Con la UD, a mitad de temporada</h3>
 <div class="tabla" id="si-ud"></div>
 <h2>Qué no sabe el modelo</h2>
-<p>Solo conoce marcadores. No tiene en cuenta lesiones, fichajes, jugadores sancionados, cambios de entrenador ni el calendario. Los equipos sin historial en las cuatro últimas temporadas parten de la media de su liga. Las sanciones de puntos ya publicadas sí se aplican.</p>""", pie)
+<p>Solo conoce marcadores. No tiene en cuenta lesiones, fichajes, jugadores sancionados, cambios de entrenador ni el calendario. Los equipos sin historial en las cuatro últimas temporadas parten de la media de su liga. Las sanciones de puntos ya publicadas sí se aplican.</p>""", pie, guiones=("fuerzas.js", "escenarios.js"))
 
     pagina("asistencia.html", "Asistencia al Estadio de Gran Canaria | Deporte canario",
            "Público en los partidos de liga de la UD Las Palmas, con las cifras disponibles.", f"""
@@ -196,10 +271,10 @@ def generar() -> None:
 {figura("as-temporada", "Espectadores por partido de liga en casa", "Mediana de cada temporada, contando solo los partidos con cifra.", wk)}
 <div class="aviso"><p>Son las cifras publicadas. La fuente no aclara si cuentan personas en la grada o entradas y abonos. La 2020-21 se jugó a puerta cerrada, y en 2019-20 y 2021-22 hubo partidos sin público o con aforo limitado. Faltan 2018-19, 2022-23 y las dos últimas.</p></div>
 <h2>Solo en Primera</h2>
-<p>Las tablas siguientes usan las cinco temporadas de Primera, que son las más completas. Un grupo con pocos partidos depende de qué rival tocó ese día.</p>
-<h3>Por rival</h3><p>Rivales con al menos tres partidos.</p><div class="tabla" id="as-rival"></div>
-<h3>Por día</h3><div class="tabla" id="as-dia"></div>
-<h3>Por hora de inicio</h3><p>Hora peninsular. En Canarias, una menos.</p><div class="tabla" id="as-hora"></div>
+<p>Los gráficos siguientes usan las cinco temporadas de Primera, que son las más completas. Un grupo con pocos partidos depende de qué rival tocó ese día.</p>
+{figura("as-rival", "Por rival", "Mediana de espectadores y, entre paréntesis, partidos. Rivales con al menos tres.", wk)}
+{figura("as-dia", "Por día de la semana", "Mediana de espectadores y, entre paréntesis, partidos.", of_wk)}
+{figura("as-hora", "Por hora de inicio", "Mediana de espectadores y, entre paréntesis, partidos. Hora peninsular; en Canarias, una menos.", of_wk)}
 <p>Fuente: asistencia, {WIKI}; día y hora, <a href="https://github.com/openfootball/espana">openfootball</a> (CC0). Datos al {f_ud}.</p>
 <h2>Lo que no se puede afirmar</h2>
 <p>Que un día o una hora atraigan más público. El calendario no se reparte al azar: los rivales grandes suelen jugar en ciertas franjas, y aquí no hay partidos suficientes para separar los efectos.</p>""", pie)

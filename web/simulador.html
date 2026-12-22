@@ -10,7 +10,7 @@
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<header><div class="caja"><a class="marca" href="index.html">Deporte canario</a><nav aria-label="Secciones"><ul><li><a href="ud.html">UD Las Palmas</a></li><li><a href="granca.html">Granca</a></li><li><a href="simulador.html" aria-current=page>Simulador</a></li><li><a href="asistencia.html">Asistencia</a></li><li><a href="metodologia.html">Metodología</a></li><li><a href="fuentes.html">Fuentes</a></li></ul></nav></div></header>
+<header><div class="caja"><a class="marca" href="index.html">Deporte canario</a><nav aria-label="Secciones"><ul><li><a href="derbi.html">Derbi</a></li><li><a href="ud.html">UD Las Palmas</a></li><li><a href="granca.html">Granca</a></li><li><a href="simulador.html" aria-current=page>Simulador</a></li><li><a href="asistencia.html">Asistencia</a></li><li><a href="metodologia.html">Metodología</a></li><li><a href="fuentes.html">Fuentes</a></li></ul></nav></div></header>
 <main class="caja" id="contenido">
 
 <h1>¿Dónde acabará la UD?</h1>
@@ -19,9 +19,17 @@
 <div class="fichas" id="si-fichas"></div>
 <figure id="si-puesto"><h3>Probabilidad de acabar en cada puesto</h3><p class="sub">Liga regular. El playoff lo juegan del tercero al sexto.</p><div class="lienzo"></div><figcaption><span>Fuente: cálculo propio con marcadores de <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
 <figure id="si-puntos"><h3>Puntos al final de la liga</h3><p class="sub">Probabilidad de cada total de puntos.</p><div class="lienzo"></div><figcaption><span>Fuente: cálculo propio con marcadores de <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<h2 id="ysi">¿Y si…?</h2>
+<p>Elige resultados de la UD y mira cómo cambian sus opciones. Cada toque cambia el partido: gana, empata, pierde.</p>
+<div class="fichas" id="es-fichas"></div>
+<p id="es-texto" aria-live="polite"></p>
+<div class="acciones"><button type="button" id="es-derbis">Gana los dos derbis</button><button type="button" id="es-pierde">Pierde los dos derbis</button><button type="button" id="es-casa">Gana todo en casa</button><button type="button" id="es-nada">Empezar de nuevo</button></div>
+<div class="rivales" id="es-rivales"></div>
+<p>El cálculo se hace en tu navegador con 4.000 simulaciones, así que puede variar un punto respecto a las cifras de arriba.</p>
 <h2>Equipos que estaban igual</h2>
 <p>Desde 2012-13, 84 equipos de Segunda tenían entre 25 y 29 puntos tras la jornada 19. Acabaron con 58 de media. 15 quedaron entre los seis primeros, 6 subieron y 3 bajaron. El modelo da a la UD algún punto más porque también cuenta sus temporadas anteriores.</p>
 <h2>Todos los equipos</h2>
+<figure id="si-mapa"><h3>Dónde puede acabar cada equipo</h3><p class="sub">Más oscuro, más probable. Las líneas separan el ascenso directo, el playoff y el descenso. La UD va enmarcada.</p><div class="lienzo"></div><figcaption><span>Fuente: cálculo propio con marcadores de <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
 <div class="tabla" id="si-tabla"></div>
 <h2 id="error">Cuánto se equivoca</h2>
 <p>El modelo se probó con ocho temporadas que no se usaron para ajustarlo, de 2018-19 a 2025-26. Tras la jornada 19 de Segunda, falla de media en 5,3 puntos y 2,6 puestos por equipo. El margen de «8 de cada 10» acertó el 85 % de las veces.</p>
@@ -43,8 +51,9 @@
 <h2>Qué no sabe el modelo</h2>
 <p>Solo conoce marcadores. No tiene en cuenta lesiones, fichajes, jugadores sancionados, cambios de entrenador ni el calendario. Los equipos sin historial en las cuatro últimas temporadas parten de la media de su liga. Las sanciones de puntos ya publicadas sí se aplican.</p>
 </main>
-<footer><div class="caja"><p>Datos de la UD y del simulador al 22 de diciembre de 2026; de la Primera FEB, al 21 de diciembre de 2026. Datos derivados de Wikipedia bajo licencia CC BY-SA 4.0. Proyecto independiente, sin relación con los clubes ni con las ligas.</p></div></footer>
+<footer><div class="caja"><p>Datos de la UD y del simulador al 22 de diciembre de 2026; de la Primera FEB, al 21 de diciembre de 2026. Datos derivados de Wikipedia bajo licencia CC BY-SA 4.0. Proyecto independiente, sin relación con los clubes ni con las ligas. Las camisetas son dibujos propios con los colores de cada club, no sus escudos.</p></div></footer>
 <script src="datos.js"></script>
 <script src="app.js"></script>
+<script src="fuerzas.js"></script><script src="escenarios.js"></script>
 </body>
 </html>

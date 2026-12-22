@@ -150,11 +150,12 @@ def simular(a: Ajuste | None, liga, primera: bool, n_sim: int, semilla: int, mue
             betas = muestrear(a, muestras, semilla)
             lam, mu = a.tasas(mapa[pi], mapa[pj], primera, betas)
             rho = a.rho
-        acum = matriz_marcadores(lam, mu, rho).reshape(*lam.shape, -1).cumsum(-1)
-        for k, bloque in enumerate(np.array_split(np.arange(n_sim), len(acum))):
+        for k, bloque in enumerate(np.array_split(np.arange(n_sim), len(lam))):
+            if k % 100 == 0:                       # por tandas, para no llenar la memoria
+                acum = matriz_marcadores(lam[k:k + 100], mu[k:k + 100], rho).reshape(-1, len(pi), (MAX_GOLES + 1) ** 2).cumsum(-1)
             u = rng.random((len(bloque), len(pi)))
             for f in range(len(pi)):
-                c = np.minimum(np.searchsorted(acum[k, f], u[:, f]), (MAX_GOLES + 1) ** 2 - 1)
+                c = np.minimum(np.searchsorted(acum[k % 100, f], u[:, f]), (MAX_GOLES + 1) ** 2 - 1)
                 gl[bloque, pi[f], pj[f]], gv[bloque, pi[f], pj[f]] = np.divmod(c, MAX_GOLES + 1)
     puntos, puesto = ordenar(gl, gv, ajuste_puntos)
     return eq, puntos, puesto

@@ -88,6 +88,12 @@ La clasificación calculada desde los marcadores se compara con la que publica W
 
 Así aparecieron 15 marcadores erróneos en las tablas de Wikipedia. Se corrigieron con RSSSF u openfootball más la clasificación. Están en `config/correcciones.csv`; dos son de la UD. Lo que no se pudo aclarar está en `config/excepciones_calidad.csv`.
 
+### Derbi canario y dibujos
+
+- **Playoff de 2022:** los dos partidos salen del artículo de la UD 2021-22 en Wikipedia.
+- **Fechas de los derbis de 2026-27:** 3 de enero y 28 de marzo de 2027, según [RTVC](https://rtvc.es/fechas-derbi-canario-ud-las-palmas-cd-tenerife-temporada-2026-2027/). Se citan como dato suelto.
+- **Escudos:** no se usan. Son marcas de los clubes y no se encontró permiso para reproducirlos. Las camisetas de `web/img/camisetas` son dibujos propios; los colores están en `config/colores.csv`, sin fuente externa.
+
 ## 3. Fútbol: fuentes descartadas
 
 | Fuente | Motivo | Evidencia |
@@ -189,7 +195,7 @@ Son cifras anunciadas: la fuente no distingue entre espectadores reales y entrad
 | Mapa de tiros | **No** | Las coordenadas existen, pero sin permiso de uso. No se simulan |
 | Asistencia | Parcial | 2015-16, EuroLeague 2018-19 y ACB 2025-26. Descriptivo, sin conclusiones causales. **Pendiente: no está en esta versión** |
 
-Alternativa al comparador y al mapa de tiros: centrar el módulo en el rendimiento colectivo de 12 temporadas de ACB, el descenso y el regreso. Si EuroLeague diera permiso por escrito, el comparador y el mapa pasarían a ser posibles.
+Alternativa al comparador y al mapa de tiros: centrar el módulo en el rendimiento colectivo de 12 temporadas de ACB, el descenso y el regreso. El 22-12-2026 se pidió permiso por correo a la EuroLeague; sin respuesta todavía. Si lo diera, el comparador y el mapa pasarían a ser posibles.
 
 ## 8. Limitaciones del proyecto
 

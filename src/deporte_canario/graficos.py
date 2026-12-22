@@ -1,4 +1,4 @@
-"""Cinco gráficos 1080×1350 para HBTDATA. Requiere Playwright: pip install -e .[graficos]"""
+"""Gráficos 1080×1350 para HBTDATA. Requiere Playwright: pip install -e .[graficos]"""
 import base64
 import json
 from pathlib import Path
@@ -48,6 +48,32 @@ def _mancuernas(d, maximo, a, b):
         s += f'<line x1="{x(va)}" x2="{x(vb)}" y1="{y}" y2="{y}" stroke="{GRIS}" stroke-width="4"/>'
         for v, c in ((vb, AZUL), (va, OCRE)):
             s += f'<circle cx="{x(v)}" cy="{y}" r="11" fill="{c}" stroke="#F7F3EC" stroke-width="3"/>'
+    return s
+
+
+def _derbi(x):
+    """Camisetas con el balance arriba y una columna por partido debajo."""
+    d = [p["mios"] - p["suyos"] for p in x]
+    v, e, p_ = sum(q > 0 for q in d), sum(q == 0 for q in d), sum(q < 0 for q in d)
+    foto = lambda n: "data:image/svg+xml;base64," + base64.b64encode((RAIZ / "web/img/camisetas" / f"{n}.svg").read_bytes()).decode()
+    s = f'<image href="{foto("las-palmas")}" x="60" y="-10" width="190" height="190"/><image href="{foto("tenerife")}" x="710" y="-10" width="190" height="190"/>'
+    for cx, num, t in ((155, v, "victorias de la UD"), (480, e, "empates"), (805, p_, "victorias del Tenerife")):
+        s += _t(cx, 262, num, 92, OSCURO, peso=600) + _t(cx, 302, t, 26)
+    c, k, a = 505, 48, W / len(d)
+    for q in (-3, -2, -1, 0, 1, 2, 3):
+        s += f'<line x1="0" x2="{W}" y1="{c - q * k}" y2="{c - q * k}" stroke="{GRIS if q == 0 else "#DDD6C9"}" stroke-width="{2.5 if q == 0 else 1.5}"/>'
+    ant = None
+    for i, (q, p) in enumerate(zip(d, x)):
+        cx = a * i + 4
+        if q > 0:
+            s += _barra(cx, c - q * k, a - 8, q * k, OCRE)
+        elif q < 0:
+            s += f'<g transform="translate(0 {2 * c}) scale(1 -1)">{_barra(cx, c + q * k, a - 8, -q * k, AZUL)}</g>'
+        else:
+            s += f'<circle cx="{cx + a / 2 - 4}" cy="{c}" r="9" fill="{GRIS}" stroke="#F7F3EC" stroke-width="3"/>'
+        if p["etiqueta"] != ant and i % 4 == 0:
+            s += _t(cx, 690, p["etiqueta"][2:], 21, ancla="start")
+        ant = p["etiqueta"]
     return s
 
 
@@ -106,6 +132,11 @@ def piezas(d: dict) -> dict[str, str]:
 
     cadena = f"Fuente: {wk} y openfootball (CC0). Cálculo propio.<br>Datos al {f}."
     return {
+        "0-derbi-canario": _html(
+            "El derbi canario está casi en tablas",
+            f'Los {len(d["derbi"]["futbol"])} UD Las Palmas–Tenerife de liga desde {d["derbi"]["futbol"][0]["etiqueta"]}', _derbi(d["derbi"]["futbol"]),
+            "Cada columna es un partido y su altura, la diferencia de goles: hacia arriba gana la UD y hacia abajo, el Tenerife. Sin copas ni playoff.",
+            cadena),
         "1-nacidos-en-canarias": _html(
             f'La UD pasó del {n(can[0]["pct"])} % al {n(can[-1]["pct"])} % de jugadores nacidos en Canarias',
             "Porcentaje de la plantilla del primer equipo nacida en Canarias, por temporada",
