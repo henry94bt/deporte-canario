@@ -87,7 +87,7 @@ def exportar() -> dict:
                       jugados=int(pr.partidos_jugados.iloc[0]), simulaciones=int(pr.simulaciones.iloc[0])),
             ud=_historia(con, UD), granca=_historia(con, GRANCA), jornadas=_por_jornada(con),
             rachas=con.execute("""SELECT etiqueta, tipo, max(partidos) AS n FROM agg_rachas
-                JOIN dim_temporada USING (temporada) WHERE equipo_id = ? GROUP BY ALL ORDER BY 1""", [UD]).df().to_dict("records"),
+                JOIN dim_temporada USING (temporada) WHERE equipo_id = ? GROUP BY ALL ORDER BY 1, 2""", [UD]).df().to_dict("records"),
             fuera_liga=con.execute("""SELECT avg((resultado = 'V')::INT) FROM fact_equipo_partido
                 WHERE NOT en_casa AND competicion_id = 'primera' AND equipo_id <> ? AND temporada IN (
                     SELECT temporada FROM agg_equipo_temporada WHERE equipo_id = ? AND competicion_id = 'primera')""",
@@ -99,7 +99,7 @@ def exportar() -> dict:
                     SELECT temporada FROM agg_equipo_temporada WHERE equipo_id = ? AND competicion_id = 'primera')""",
                                    [UD, UD]).fetchone()[0],
             canarios=con.execute("SELECT etiqueta, a.* FROM agg_canarios a JOIN dim_temporada USING (temporada) ORDER BY temporada").df().to_dict("records"),
-            jugadores=con.execute("SELECT * EXCLUDE (temporada, competicion_id, revision_wikipedia) FROM fact_jugador_granca ORDER BY valoracion DESC").df().to_dict("records"),
+            jugadores=con.execute("SELECT * EXCLUDE (temporada, competicion_id, revision_wikipedia) FROM fact_jugador_granca ORDER BY valoracion DESC, jugador").df().to_dict("records"),
             asistencia=con.execute("""SELECT dt.etiqueta, a.fecha::VARCHAR AS fecha, a.hora_peninsular AS hora, isodow(a.fecha) AS dia, a.asistencia,
                 e.nombre AS rival, c.nombre AS competicion FROM fact_asistencia a JOIN fact_partido p USING (partido_id)
                 JOIN dim_equipo e ON e.equipo_id = p.visitante_id JOIN dim_competicion c USING (competicion_id)
