@@ -1,0 +1,17 @@
+# Temporadas: se nombran por el año en que empiezan (2026 = 2026-27).
+[general]
+equipo_futbol = "las-palmas"
+temporada_actual = 2026
+
+[openfootball]
+repositorio = "openfootball/espana"
+commit = "2a585f770010c88d2bd9875f7ab9ecbcf8a9d5dd"
+primera_temporada = 2012
+# 2026-27 de Segunda no existe en el repositorio.
+ultima_temporada = 2025
+
+[wikipedia]
+idioma = "en"
+primera_temporada = 1996
+pausa_segundos = 2.0
+articulos_por_peticion = 10

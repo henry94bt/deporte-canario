@@ -1,0 +1,177 @@
+deporte,alias,equipo_id,nombre
+futbol,AD Alcorcón,alcorcon,AD Alcorcón
+futbol,AD Ceuta FC,ceuta,AD Ceuta FC
+futbol,Albacete,albacete-balompie,Albacete Balompié
+futbol,Albacete Balompié,albacete-balompie,Albacete Balompié
+futbol,Algeciras CF,algeciras,Algeciras CF
+futbol,Alicante CF,alicante,Alicante CF
+futbol,Athletic Bilbao,athletic-club,Athletic Club
+futbol,Athletic Club,athletic-club,Athletic Club
+futbol,Athletic Club B,athletic-club-b,Athletic Club B
+futbol,Atlético Madrid,atletico-de-madrid,Atlético de Madrid
+futbol,Atlético Madrid B,atletico-de-madrid-b,Atlético de Madrid B
+futbol,Atlético Malagueño,malaga-cf-b,Málaga CF B
+futbol,Atlético de Madrid,atletico-de-madrid,Atlético de Madrid
+futbol,Atlético de Madrid B,atletico-de-madrid-b,Atlético de Madrid B
+futbol,Barcelona,barcelona,FC Barcelona
+futbol,Bilbao Athletic,athletic-club-b,Athletic Club B
+futbol,Burgos CF,burgos,Burgos CF
+futbol,CA Osasuna,osasuna,CA Osasuna
+futbol,CD Alavés,deportivo-alaves,Deportivo Alavés
+futbol,CD Alcoyano,alcoyano,CD Alcoyano
+futbol,CD Badajoz,badajoz,CD Badajoz
+futbol,CD Castellón,castellon,CD Castellón
+futbol,CD Eldense,eldense,CD Eldense
+futbol,CD Guadalajara,guadalajara,CD Guadalajara
+futbol,CD Guadalajara (Spain),guadalajara,CD Guadalajara
+futbol,CD Leganés,leganes,CD Leganés
+futbol,CD Logroñés,logrones-cd,CD Logroñés
+futbol,CD Lugo,lugo,CD Lugo
+futbol,CD Mirandés,mirandes,CD Mirandés
+futbol,CD Numancia,numancia,CD Numancia
+futbol,CD Ourense,ourense,CD Ourense
+futbol,CD Tenerife,tenerife,CD Tenerife
+futbol,CD Toledo,toledo,CD Toledo
+futbol,CE Sabadell,sabadell,CE Sabadell
+futbol,CE Sabadell FC,sabadell,CE Sabadell
+futbol,CF Extremadura,extremadura-cf,CF Extremadura
+futbol,CF Fuenlabrada,fuenlabrada,CF Fuenlabrada
+futbol,CF Rayo Majadahonda,rayo-majadahonda,Rayo Majadahonda
+futbol,CF Reus Deportiu,reus-deportiu,CF Reus Deportiu
+futbol,CP Mérida,merida,CP Mérida
+futbol,Celta de Vigo,celta,RC Celta
+futbol,Ciudad de Murcia,ciudad-de-murcia,Ciudad de Murcia
+futbol,Club Atlético de Madrid,atletico-de-madrid,Atlético de Madrid
+futbol,Cultural Leonesa,cultural-leonesa,Cultural Leonesa
+futbol,Cultural y Deportiva Leonesa,cultural-leonesa,Cultural Leonesa
+futbol,Cádiz CF,cadiz,Cádiz CF
+futbol,Córdoba CF,cordoba,Córdoba CF
+futbol,Deportivo Alavés,deportivo-alaves,Deportivo Alavés
+futbol,Deportivo La Coruña,deportivo-de-la-coruna,Deportivo de La Coruña
+futbol,Deportivo de La Coruña,deportivo-de-la-coruna,Deportivo de La Coruña
+futbol,Elche CF,elche,Elche CF
+futbol,Espanyol Barcelona,espanyol,RCD Espanyol
+futbol,Extremadura CF,extremadura-cf,CF Extremadura
+futbol,Extremadura UD,extremadura-ud,Extremadura UD
+futbol,FC Andorra,andorra,FC Andorra
+futbol,FC Barcelona,barcelona,FC Barcelona
+futbol,FC Barcelona B,barcelona-b,FC Barcelona B
+futbol,FC Cartagena,cartagena,FC Cartagena
+futbol,Getafe CF,getafe,Getafe CF
+futbol,Gimnàstic de Tarragona,gimnastic-de-tarragona,Gimnàstic de Tarragona
+futbol,Girona FC,girona,Girona FC
+futbol,Granada 74 CF,granada-74,Granada 74 CF
+futbol,Granada CF,granada,Granada CF
+futbol,Hércules CF,hercules,Hércules CF
+futbol,Levante UD,levante-ud,Levante UD
+futbol,Lorca Deportiva CF,lorca-deportiva,Lorca Deportiva CF
+futbol,Lorca FC,lorca-fc,Lorca FC
+futbol,Málaga CF,malaga,Málaga CF
+futbol,Málaga CF B,malaga-cf-b,Málaga CF B
+futbol,Polideportivo Ejido,polideportivo-ejido,Polideportivo Ejido
+futbol,Pontevedra CF,pontevedra,Pontevedra CF
+futbol,RC Celta,celta,RC Celta
+futbol,RC Celta Fortuna,celta,RC Celta
+futbol,RC Celta de Vigo,celta,RC Celta
+futbol,RCD Espanyol,espanyol,RCD Espanyol
+futbol,RCD Espanyol de Barcelona,espanyol,RCD Espanyol
+futbol,RCD Mallorca,mallorca,RCD Mallorca
+futbol,RCD Mallorca B,mallorca-b,RCD Mallorca B
+futbol,Racing Ferrol,racing-de-ferrol,Racing de Ferrol
+futbol,Racing Santander,racing-de-santander,Racing de Santander
+futbol,Racing de Ferrol,racing-de-ferrol,Racing de Ferrol
+futbol,Racing de Santander,racing-de-santander,Racing de Santander
+futbol,Rayo Majadahonda,rayo-majadahonda,Rayo Majadahonda
+futbol,Rayo Vallecano,rayo-vallecano,Rayo Vallecano
+futbol,Rayo Vallecano de Madrid,rayo-vallecano,Rayo Vallecano
+futbol,Real Betis,real-betis,Real Betis
+futbol,Real Betis Balompié,real-betis,Real Betis
+futbol,Real Jaén,real-jaen,Real Jaén
+futbol,Real Madrid,real-madrid,Real Madrid
+futbol,Real Madrid C.F.,real-madrid,Real Madrid
+futbol,Real Madrid CF,real-madrid,Real Madrid
+futbol,Real Madrid Castilla,real-madrid-castilla,Real Madrid Castilla
+futbol,Real Murcia,real-murcia,Real Murcia
+futbol,Real Murcia CF,real-murcia,Real Murcia
+futbol,Real Oviedo,real-oviedo,Real Oviedo
+futbol,Real Sociedad,real-sociedad,Real Sociedad
+futbol,Real Sociedad B,real-sociedad-b,Real Sociedad B
+futbol,Real Sociedad de Fútbol,real-sociedad,Real Sociedad
+futbol,Real Unión,real-union,Real Unión
+futbol,Real Valladolid,real-valladolid,Real Valladolid
+futbol,Real Valladolid CF,real-valladolid,Real Valladolid
+futbol,Real Zaragoza,real-zaragoza,Real Zaragoza
+futbol,Recreativo Huelva,recreativo-de-huelva,Recreativo de Huelva
+futbol,Recreativo de Huelva,recreativo-de-huelva,Recreativo de Huelva
+futbol,SD Amorebieta,amorebieta,SD Amorebieta
+futbol,SD Compostela,compostela,SD Compostela
+futbol,SD Eibar,eibar,SD Eibar
+futbol,SD Huesca,huesca,SD Huesca
+futbol,SD Ponferradina,ponferradina,SD Ponferradina
+futbol,Sevilla,sevilla,Sevilla FC
+futbol,Sevilla Atlético,sevilla-atletico,Sevilla Atlético
+futbol,Sevilla FC,sevilla,Sevilla FC
+futbol,Sporting Gijón,sporting-de-gijon,Sporting de Gijón
+futbol,Sporting de Gijón,sporting-de-gijon,Sporting de Gijón
+futbol,Terrassa FC,terrassa,Terrassa FC
+futbol,UCAM Murcia CF,ucam-murcia,UCAM Murcia CF
+futbol,UD Almería,almeria,UD Almería
+futbol,UD Ibiza,ibiza,UD Ibiza
+futbol,UD Las Palmas,las-palmas,UD Las Palmas
+futbol,UD Logroñés,logrones-ud,UD Logroñés
+futbol,UD Salamanca,salamanca,UD Salamanca
+futbol,UD Vecindario,vecindario,UD Vecindario
+futbol,UE Llagostera,llagostera,UE Llagostera
+futbol,UE Lleida,lleida,UE Lleida
+futbol,Universidad de Las Palmas CF,universidad-de-las-palmas,Universidad de Las Palmas CF
+futbol,Valencia CF,valencia,Valencia CF
+futbol,Villarreal,villarreal,Villarreal CF
+futbol,Villarreal CF,villarreal,Villarreal CF
+futbol,Villarreal CF B,villarreal-cf-b,Villarreal CF B
+futbol,Xerez CD,xerez-cd,Xerez CD
+futbol,Écija Balompié,ecija-balompie,Écija Balompié
+baloncesto,Albacete Basket,b-albacete-basket,Albacete Basket
+baloncesto,BC Andorra,b-bc-andorra,BC Andorra
+baloncesto,Baloncesto Fuenlabrada,b-baloncesto-fuenlabrada,Baloncesto Fuenlabrada
+baloncesto,Baloncesto Málaga,b-baloncesto-malaga,Baloncesto Málaga
+baloncesto,Basket Zaragoza,b-basket-zaragoza,Basket Zaragoza
+baloncesto,Bilbao Basket,b-bilbao-basket,Bilbao Basket
+baloncesto,Bàsquet Girona,b-basquet-girona,Bàsquet Girona
+baloncesto,Bàsquet Manresa,b-basquet-manresa,Bàsquet Manresa
+baloncesto,Básquet Coruña,b-basquet-coruna,Básquet Coruña
+baloncesto,CB 1939 Canarias,b-cb-canarias,CB Canarias
+baloncesto,CB Bahía San Agustín,b-cb-bahia-san-agustin,CB Bahía San Agustín
+baloncesto,CB Breogán,b-cb-breogan,CB Breogán
+baloncesto,CB Canarias,b-cb-canarias,CB Canarias
+baloncesto,CB Estudiantes,b-cb-estudiantes,CB Estudiantes
+baloncesto,CB Gran Canaria,b-cb-gran-canaria,CB Gran Canaria
+baloncesto,CB Menorca,b-cb-menorca,CB Menorca
+baloncesto,CB Miraflores,b-cb-san-pablo-burgos,CB San Pablo Burgos
+baloncesto,CB Murcia,b-cb-murcia,CB Murcia
+baloncesto,CB San Pablo Burgos,b-cb-san-pablo-burgos,CB San Pablo Burgos
+baloncesto,CB Sevilla,b-cb-sevilla,CB Sevilla
+baloncesto,CB Tizona,b-cb-tizona,CB Tizona
+baloncesto,CB Zamora,b-cb-zamora,CB Zamora
+baloncesto,CD Estela,b-cd-estela,CD Estela
+baloncesto,Caja 87 Baloncesto,b-caja-87-baloncesto,Caja 87 Baloncesto
+baloncesto,Club Joventut Badalona,b-joventut-badalona,Joventut Badalona
+baloncesto,Club Ourense Baloncesto,b-club-ourense-baloncesto,Club Ourense Baloncesto
+baloncesto,Córdoba CB,b-cordoba-cb,Córdoba CB
+baloncesto,FC Barcelona Bàsquet,b-fc-barcelona-basquet,FC Barcelona Bàsquet
+baloncesto,Força Lleida CE,b-forca-lleida-ce,Força Lleida CE
+baloncesto,Fundación CB Granada,b-fundacion-cb-granada,Fundación CB Granada
+baloncesto,Fundación Lucentum Baloncesto,b-fundacion-lucentum-baloncesto,Fundación Lucentum Baloncesto
+baloncesto,Gipuzkoa Basket,b-gipuzkoa-basket,Gipuzkoa Basket
+baloncesto,Joventut Badalona,b-joventut-badalona,Joventut Badalona
+baloncesto,Obradoiro CAB,b-obradoiro-cab,Obradoiro CAB
+baloncesto,Oviedo CB,b-oviedo-cb,Oviedo CB
+baloncesto,Palencia Baloncesto,b-palencia-baloncesto,Palencia Baloncesto
+baloncesto,Palmer Basket Mallorca Palma,b-palmer-basket-mallorca-palma,Palmer Basket Mallorca Palma
+baloncesto,Real Betis Baloncesto,b-cb-sevilla,CB Sevilla
+baloncesto,Real Madrid Baloncesto,b-real-madrid-baloncesto,Real Madrid Baloncesto
+baloncesto,San Sebastián Gipuzkoa BC,b-gipuzkoa-basket,Gipuzkoa Basket
+baloncesto,Saski Baskonia,b-saski-baskonia,Saski Baskonia
+baloncesto,UCAM Murcia CB,b-cb-murcia,CB Murcia
+baloncesto,Valencia BC,b-valencia-basket,Valencia Basket
+baloncesto,Valencia Basket,b-valencia-basket,Valencia Basket
+futbol,Athletic Bilbao B,athletic-club-b,Athletic Club B
