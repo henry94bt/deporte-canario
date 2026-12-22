@@ -1,7 +1,7 @@
-"""Validación histórica. Afina con 2012-13 a 2017-18 y evalúa con 2018-19 a 2024-25.
+"""Validación histórica. Afina con 2012-13 a 2017-18 y evalúa con 2018-19 a 2025-26.
 
 En cada corte solo se usan los partidos ya jugados en esa fecha: los aplazados quedan fuera
-aunque su jornada sea anterior.
+aunque su jornada sea anterior. En Segunda 2025-26 las fechas desde noviembre son las previstas.
 """
 import json
 import os
@@ -12,14 +12,15 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-from . import modelo
+from . import modelo, referencias
 from .config import BASE, GOLD, RAIZ, log
 
-AFINADO, PRUEBA = range(2012, 2018), range(2018, 2025)
+AFINADO, PRUEBA = range(2012, 2018), range(2018, 2026)
 CORTES = (10, 19, 30)
 N_SIM = 4000
 PARAMETROS = RAIZ / "config" / "modelo.json"
 _P = None
+_ELO = None
 
 
 def cargar() -> pd.DataFrame:
@@ -31,9 +32,11 @@ def cargar() -> pd.DataFrame:
 
 
 def _iniciar():
-    global _P
+    global _P, _ELO
     os.environ["OPENBLAS_NUM_THREADS"] = "1"
     _P = cargar()
+    _P["fecha"] = pd.to_datetime(_P.fecha)
+    _ELO = referencias.ajustar_elo(_P, AFINADO)
 
 
 def fecha_corte(liga: pd.DataFrame, jornada: int):
@@ -70,11 +73,16 @@ def _predicciones(args):
             q = modelo.probabilidades(a, s.local_id, s.visitante_id, comp == "primera")
             base = conocido(p, temporada, corte)
             base = base[(base.competicion_id == comp) & (base.temporada >= temporada - 3)]
+            con_fecha = conocido(p, temporada, corte)
+            r, _ = referencias.elo(con_fecha[con_fecha.fecha.notna() & ~con_fecha.adjudicado], _ELO["k"])
+            nota = lambda x: x.map(r).fillna(referencias.INICIO[comp]).to_numpy()
+            e = referencias.prob_elo(_ELO["coef"][comp], nota(s.local_id) - nota(s.visitante_id))
             frec = np.bincount(_resultado(base), minlength=3) / len(base)
             salida.append(pd.DataFrame(dict(
                 partido_id=s.partido_id, competicion_id=comp, temporada=temporada, corte=j,
                 local_id=s.local_id, visitante_id=s.visitante_id, p_local=q[:, 0], p_empate=q[:, 1],
                 p_visitante=q[:, 2], b_local=frec[0], b_empate=frec[1], b_visitante=frec[2],
+                e_local=e[:, 0], e_empate=e[:, 1], e_visitante=e[:, 2],
                 resultado=_resultado(s))))
     return pd.concat(salida)
 
@@ -108,13 +116,15 @@ def _liga_en_corte(args):
     _, rp, rq = modelo.simular(None, liga, False, 1, 0, tasas_fijas=(1, 1))
     # Ritmo: cada equipo mantiene su media de puntos.
     ya = parcial[parcial.pl.notna()]
-    llevan, jugados = np.zeros(len(eq)), np.zeros(len(eq))
+    llevan, jugados, dif = np.zeros(len(eq)), np.zeros(len(eq)), np.zeros(len(eq))
     pos = {e: k for k, e in enumerate(eq)}
     for f in ya.itertuples():
         i, k = pos[f.local_id], pos[f.visitante_id]
         llevan[i] += 3 if f.pl > f.pv else f.pl == f.pv
         llevan[k] += 3 if f.pv > f.pl else f.pl == f.pv
         jugados[[i, k]] += 1
+        dif[i] += f.pl - f.pv
+        dif[k] += f.pv - f.pl
     total = 2 * (len(eq) - 1)
     ritmo = llevan / jugados * total
     asc = modelo.ascensos(a, eq, puesto, semilla) if comp == "segunda" else None
@@ -127,6 +137,7 @@ def _liga_en_corte(args):
                  puntos_modelo=puntos[:, k].mean(), puesto_modelo=puesto[:, k].mean(),
                  puntos_iguales=bp[:, k].mean(), puesto_iguales=bq[:, k].mean(),
                  puntos_ritmo=ritmo[k], puesto_ritmo=float(1 + (ritmo > ritmo[k]).sum()),
+                 llevan=llevan[k], jugados=jugados[k], dif=dif[k], total=total,
                  p_top2=(puesto[:, k] <= 2).mean(), p_top6=(puesto[:, k] <= 6).mean(),
                  p_baja=(puesto[:, k] > len(eq) - n_baja).mean(),
                  b_top2=(bq[:, k] <= 2).mean(), b_top6=(bq[:, k] <= 6).mean(),
@@ -164,9 +175,18 @@ def ejecutar() -> None:
         parametros = afinar(ex)
         PARAMETROS.write_text(json.dumps(dict(peso=parametros.peso, penalizacion=parametros.penalizacion,
                                               temporadas=parametros.temporadas), indent=1) + "\n", encoding="utf-8")
+        # Las de afinado solo sirven para ajustar la regresión de referencia.
+        previas = pd.concat(ex.map(_liga_en_corte, [(t, c, j, parametros) for t in AFINADO
+                                                   for c in ("primera", "segunda") for j in CORTES]))
         partidos = pd.concat(ex.map(_predicciones, [(t, parametros) for t in PRUEBA]))
         ligas = pd.concat(ex.map(_liga_en_corte, [(t, c, j, parametros) for t in PRUEBA
                                                  for c in ("primera", "segunda") for j in CORTES]))
+    coef = referencias.ajustar_regresion(previas, AFINADO)
+    ligas["puntos_regresion"] = [
+        referencias.puntos_regresion(coef[f.competicion_id, f.corte], f.llevan, f.dif, f.jugados, f.total)
+        for f in ligas.itertuples()]
+    ligas["puesto_regresion"] = ligas.groupby(["temporada", "competicion_id", "corte"]).puntos_regresion.rank(
+        ascending=False, method="min")
     partidos.to_parquet(GOLD / "backtest_partidos.parquet", index=False)
     ligas.to_parquet(GOLD / "backtest_ligas.parquet", index=False)
     log.info("backtest: %s partidos, %s equipos-corte", len(partidos), len(ligas))

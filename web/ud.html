@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UD Las Palmas en datos | Deporte canario</title>
+<meta name="description" content="Resultados, rachas y rendimiento de la UD Las Palmas en casa y fuera desde 1996-97.">
+<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header><div class="caja"><a class="marca" href="index.html">Deporte canario</a><nav aria-label="Secciones"><ul><li><a href="ud.html" aria-current=page>UD Las Palmas</a></li><li><a href="granca.html">Granca</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="asistencia.html">Asistencia</a></li><li><a href="metodologia.html">Metodología</a></li><li><a href="fuentes.html">Fuentes</a></li></ul></nav></div></header>
+<main class="caja" id="contenido">
+
+<h1>UD Las Palmas</h1>
+<p class="entrada">Liga regular de Primera y Segunda desde 1996-97. Faltan 2004-05 y 2005-06, en Segunda B, porque no hay fuente con permiso de uso.</p>
+<h2>Una temporada</h2>
+<div class="filtros"><label>Temporada<select id="f-temp"></select></label></div>
+<div class="fichas" id="ud-fichas"></div>
+<p id="ud-sin-fechas" hidden>No hay rachas de esta temporada: las fuentes no traen la fecha confirmada de todos sus partidos.</p>
+<h2>Todas las temporadas</h2>
+<div class="filtros"><label>Competición<select id="f-comp"><option value="todas">Primera y Segunda</option><option value="primera">Primera</option><option value="segunda">Segunda</option></select></label></div>
+<figure id="ud-historia"><h3>Puntos por partido en cada temporada</h3><p class="sub">Tres por victoria y uno por empate, sin sanciones. Primera y Segunda no son comparables entre sí.</p><div class="lienzo"></div><figcaption><span>Fuente: <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<figure id="ud-goles"><h3>Goles a favor por partido</h3><p class="sub">Los goles en contra salen al pasar por cada columna y en la tabla.</p><div class="lienzo"></div><figcaption><span>Fuente: <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<h2 id="campo">En casa y fuera</h2>
+<p>En Primera, la UD ganó 19 de 133 salidas desde 2000-01, el 14 %. Es lo habitual en su zona de la tabla: los demás equipos que acabaron del 11.º para abajo en esas temporadas ganaron el 16 %. La media de todos fue del 28 %. La peor temporada fuera fue 2016-17: 0,32 puntos por partido, frente a 1,74 en casa.</p>
+<figure id="ud-campo"><h3>Puntos por partido, en casa y fuera</h3><p class="sub">Cuanto más larga la línea, más depende el equipo de jugar en casa.</p><div class="lienzo"></div><figcaption><span>Fuente: <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<h2>Jornada a jornada</h2>
+<p>Disponible de 2012-13 a 2024-25, donde hay jornada y fecha confirmadas. Los partidos aplazados cuentan en su jornada original.</p>
+<div class="filtros"><label>Temporada<select id="f-a"></select></label><label>Comparar con<select id="f-b"></select></label></div>
+<figure id="ud-puntos"><h3>Puntos acumulados</h3><p class="sub">Puntos sumados tras cada jornada.</p><div class="lienzo"></div><figcaption><span>Fuente: <a href="https://github.com/openfootball/espana">openfootball</a> (CC0) y <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<figure id="ud-puesto"><h3>Puesto en la clasificación</h3><p class="sub">Calculado con los desempates de LaLiga: puntos, enfrentamientos directos, diferencia y goles.</p><div class="lienzo"></div><figcaption><span>Fuente: <a href="https://github.com/openfootball/espana">openfootball</a> (CC0) y <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<h2 id="canarios">Jugadores nacidos en Canarias</h2>
+<p>Bajaron del 72 % de la plantilla en 2014-15 al 24 % en 2024-25.</p>
+<figure id="ud-canarios"><h3>Parte de la plantilla nacida en Canarias</h3><p class="sub">Porcentaje de jugadores del primer equipo con lugar de nacimiento conocido.</p><div class="lienzo"></div><figcaption><span>Fuente: plantillas de <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0) y lugar de nacimiento de <a href="https://www.wikidata.org/">Wikidata</a> (CC0). Consulta de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<div class="aviso"><p>Mide presencia en la plantilla, no minutos: ninguna fuente con permiso de uso da los minutos por jugador. «Nacido en Canarias» deja fuera a quien se crio o se formó en las islas sin nacer en ellas. Falta la 2018-19, que no tiene plantilla documentada en la fuente, y las dos últimas temporadas.</p></div>
+</main>
+<footer><div class="caja"><p>Datos de la UD y del simulador al 22 de diciembre de 2026; de la Primera FEB, al 21 de diciembre de 2026. Datos derivados de Wikipedia bajo licencia CC BY-SA 4.0. Proyecto independiente, sin relación con los clubes ni con las ligas.</p></div></footer>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

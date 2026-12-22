@@ -117,6 +117,11 @@ def probabilidades(a: Ajuste, local, visitante, primera: bool) -> np.ndarray:
     return np.stack([np.tril(m, -1).sum((1, 2)), np.trace(m, axis1=1, axis2=2), np.triu(m, 1).sum((1, 2))], 1)
 
 
+def muestrear(a: Ajuste, muestras: int, semilla: int) -> np.ndarray:
+    """Fuerzas posibles según su incertidumbre. La liga y el playoff usan las mismas."""
+    return np.random.default_rng([semilla, 1]).multivariate_normal(a.beta, a.cov, size=muestras, method="cholesky")
+
+
 def simular(a: Ajuste | None, liga, primera: bool, n_sim: int, semilla: int, muestras: int = 200,
             tasas_fijas: tuple[float, float] | None = None, ajuste_puntos=None):
     """Simula lo que falta de una liga. liga: local_id, visitante_id, pl, pv (NaN = por jugar).
@@ -142,7 +147,7 @@ def simular(a: Ajuste | None, liga, primera: bool, n_sim: int, semilla: int, mue
             rho = 0.0
         else:
             mapa = np.array([a.equipos[e] for e in eq])
-            betas = rng.multivariate_normal(a.beta, a.cov, size=muestras, method="cholesky")
+            betas = muestrear(a, muestras, semilla)
             lam, mu = a.tasas(mapa[pi], mapa[pj], primera, betas)
             rho = a.rho
         acum = matriz_marcadores(lam, mu, rho).reshape(*lam.shape, -1).cumsum(-1)
@@ -159,15 +164,14 @@ FILIALES = {"real-sociedad-b", "barcelona-b", "athletic-club-b", "villarreal-cf-
             "real-madrid-castilla", "atletico-de-madrid-b", "malaga-cf-b", "mallorca-b", "celta-fortuna"}
 
 
-def _p_pasa_el_mejor(a: Ajuste, eq: list[str], rng, muestras: int) -> np.ndarray:
-    """[i, j]: probabilidad de que i, mejor clasificado, elimine a j a doble partido.
+def _p_pasa_el_mejor(a: Ajuste, eq: list[str], betas: np.ndarray) -> np.ndarray:
+    """[muestra, i, j]: probabilidad de que i, mejor clasificado, elimine a j a doble partido.
 
     La vuelta es en casa de i. Si hay empate se juega prórroga (un tercio de partido, en casa
     de i); si sigue el empate pasa i. Es la regla vigente en 2026-27.
     """
     n, k = len(eq), np.array([a.equipos[e] for e in eq])
     i, j = np.repeat(np.arange(n), n), np.tile(np.arange(n), n)
-    betas = rng.multivariate_normal(a.beta, a.cov, size=muestras, method="cholesky")
 
     def dif(lam, mu, rho):
         m = matriz_marcadores(lam, mu, rho)
@@ -190,14 +194,20 @@ def _p_pasa_el_mejor(a: Ajuste, eq: list[str], rng, muestras: int) -> np.ndarray
         if necesita <= 2 * MAX_GOLES:
             gana += ida[..., x] * cola[..., necesita]
     prorroga = dif(vi / 3, vj / 3, 0.0)
-    return (gana + empata * prorroga[..., MAX_GOLES:].sum(-1)).mean(0).reshape(n, n)
+    return (gana + empata * prorroga[..., MAX_GOLES:].sum(-1)).reshape(-1, n, n)
 
 
-def ascensos(a: Ajuste, eq: list[str], puesto: np.ndarray, semilla: int, muestras: int = 100):
-    """Ascenso directo, plaza de playoff y ascenso total por simulación. Los filiales no suben."""
+def ascensos(a: Ajuste, eq: list[str], puesto: np.ndarray, semilla: int, muestras: int = 200):
+    """Ascenso directo, plaza de playoff y ascenso total por simulación. Los filiales no suben.
+
+    semilla y muestras deben ser las de simular(): cada simulación juega el playoff con las
+    mismas fuerzas con las que jugó la liga.
+    """
     rng = np.random.default_rng(semilla + 1)
-    pasa = _p_pasa_el_mejor(a, eq, rng, muestras)
+    betas = muestrear(a, muestras, semilla)
+    pasa = np.concatenate([_p_pasa_el_mejor(a, eq, b) for b in np.array_split(betas, max(1, muestras // 50))])
     s, n = puesto.shape
+    muestra = np.concatenate([np.full(len(b), k) for k, b in enumerate(np.array_split(np.arange(s), muestras))])
     clave = puesto + 1000 * np.array([e in FILIALES for e in eq])
     orden = np.argsort(clave, axis=1)
     directo, playoff, sube = (np.zeros((s, n), bool) for _ in range(3))
@@ -208,7 +218,7 @@ def ascensos(a: Ajuste, eq: list[str], puesto: np.ndarray, semilla: int, muestra
 
     def cruce(x, y):                                # x, y: posición 0-3 dentro del playoff
         mejor, peor = np.minimum(x, y), np.maximum(x, y)
-        p = pasa[t[f, mejor], t[f, peor]]
+        p = pasa[muestra, t[f, mejor], t[f, peor]]
         return np.where(rng.random(s) < p, mejor, peor)
 
     final = cruce(cruce(np.zeros(s, int), np.full(s, 3)), cruce(np.ones(s, int), np.full(s, 2)))

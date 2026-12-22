@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Granca en datos | Deporte canario</title>
+<meta name="description" content="Rendimiento del CB Gran Canaria en la ACB desde 2014-15 y en Primera FEB.">
+<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header><div class="caja"><a class="marca" href="index.html">Deporte canario</a><nav aria-label="Secciones"><ul><li><a href="ud.html">UD Las Palmas</a></li><li><a href="granca.html" aria-current=page>Granca</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="asistencia.html">Asistencia</a></li><li><a href="metodologia.html">Metodología</a></li><li><a href="fuentes.html">Fuentes</a></li></ul></nav></div></header>
+<main class="caja" id="contenido">
+
+<h1>Granca</h1>
+<p class="entrada">El CB Gran Canaria bajó de la ACB en mayo de 2026. Esta temporada, en Primera FEB, lleva 10 victorias en 12 partidos (datos al 21 de diciembre de 2026).</p>
+<figure id="gr-historia"><h3>Partidos ganados en liga regular</h3><p class="sub">Porcentaje de victorias, sin eliminatorias. La 2019-20 se suspendió con 22 partidos jugados.</p><div class="lienzo"></div><figcaption><span>Fuente: <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 21 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<h2>El fortín que se perdió</h2>
+<p>Entre 2014-15 y 2024-25, el Granca ganó en casa el 71 % de sus partidos. En 2025-26 ganó 5 de 17. Fuera también ganó 5 de 17, una cifra más parecida a la de otros años.</p>
+<figure id="gr-campo"><h3>Victorias en casa y fuera</h3><p class="sub">Porcentaje de partidos ganados en liga regular.</p><div class="lienzo"></div><figcaption><span>Fuente: <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 21 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<h2>Comparador de jugadores, 2015-16</h2>
+<p>Es la única temporada con estadísticas por jugador que se pueden reutilizar. Son medias de la liga ACB.</p>
+<div class="filtros"><label>Jugador<select id="j-a"></select></label><label>Comparar con<select id="j-b"></select></label><label>Medida<select id="j-modo"><option value="p">Por partido</option><option value="40">Por 40 minutos</option></select></label></div>
+<div class="tabla" id="j-tabla"></div>
+<p id="j-aviso" class="aviso" hidden></p>
+<p>Fuente: <a href="https://en.wikipedia.org/wiki/2015%E2%80%9316_CB_Gran_Canaria_season">Wikipedia</a> (CC BY-SA 4.0), consulta de diciembre de 2026. Las cifras por 40 minutos son cálculo propio: media dividida entre minutos y multiplicada por 40. La fuente no trae pérdidas.</p>
+<h2>Por qué no hay mapa de tiros</h2>
+<p>Las coordenadas de lanzamiento del Granca existen en la API de la EuroLeague, pero sus condiciones solo permiten usarlas para noticias o de forma privada y sin fines comerciales. Aquí no se simulan ni se aproximan.</p>
+</main>
+<footer><div class="caja"><p>Datos de la UD y del simulador al 22 de diciembre de 2026; de la Primera FEB, al 21 de diciembre de 2026. Datos derivados de Wikipedia bajo licencia CC BY-SA 4.0. Proyecto independiente, sin relación con los clubes ni con las ligas.</p></div></footer>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

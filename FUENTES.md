@@ -11,10 +11,11 @@ Esto es una lectura técnica de las condiciones, no asesoramiento jurídico.
 | Fuente | Para qué | Licencia | Decisión |
 |---|---|---|---|
 | [openfootball/espana](https://github.com/openfootball/espana) y [football.json](https://github.com/openfootball/football.json) | Partidos de Primera y Segunda con fecha y jornada, desde 2012-13 | [CC0 1.0](https://github.com/openfootball/espana/blob/master/LICENSE.md) | Apta |
-| [Wikipedia en inglés](https://en.wikipedia.org/wiki/2026%E2%80%9327_Segunda_Divisi%C3%B3n), artículos de temporada | Marcadores desde 1996-97, temporada en curso, asistencia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Condicionada: atribución y misma licencia para los datos derivados |
+| [Wikipedia en inglés](https://en.wikipedia.org/wiki/2026%E2%80%9327_Segunda_Divisi%C3%B3n), artículos de temporada | Marcadores desde 1996-97, temporada en curso, asistencia, plantillas de la UD y medias de jugadores del Granca | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Condicionada: atribución y misma licencia para los datos derivados |
 | [Wikidata](https://www.wikidata.org/wiki/Q11979) | Lugar de nacimiento de los futbolistas | [CC0 1.0](https://www.wikidata.org/wiki/Wikidata:Licensing) | Apta, con cobertura incompleta |
+| [RSSSF](https://www.rsssf.org/tabless/spanhist.html) | Comprobar marcadores dudosos; no se guarda ningún archivo suyo | Copia libre citando al autor | Solo verificación |
 
-Las tres sirven también para el Granca: Wikipedia aporta sus resultados y Wikidata el origen de sus jugadores.
+Para el Granca se usa Wikipedia. Wikidata también tiene a sus jugadores, pero esta versión no los usa.
 
 **Aviso sobre el Granca:** bajó de la ACB el 29-05-2026 ([RTVC](https://rtvc.es/el-dreamland-gran-canaria-deja-la-acb-31-anos-despues-30-mayo-2026/)) y Dreamland dejó el patrocinio en agosto ([elDiario.es](https://www.eldiario.es/canariasahora/deportes/baloncesto/dreamland-studios-deja-patrocinar-granca-sido-honor-formar-parte-familia_1_13424708.html)). Esta temporada juega en Primera FEB. El proyecto lo llama «CB Gran Canaria» o «Granca», sin patrocinador.
 
@@ -50,7 +51,7 @@ Limitaciones comprobadas:
 |---|---|
 | Competición | Primera y Segunda. Artículos propios de la UD para parte de las temporadas |
 | Cobertura real | Tabla de resultados completa o casi completa de ambas categorías, 1996-97 a 2025-26. No se miraron temporadas anteriores |
-| Temporada en curso | Segunda 2026-27: 208 de 462 partidos, actualizada el 21-12-2026 |
+| Temporada en curso | Segunda 2026-27: 208 de 462 partidos, revisión del 22-12-2026 |
 | Variables | Marcador por pareja local-visitante. En artículos de la UD: fecha, hora, rival, estadio, asistencia |
 | Granularidad | Partido |
 | Acceso | API de MediaWiki. Limita las peticiones: hay que ir despacio y guardar en caché |
@@ -75,11 +76,17 @@ Limitaciones: faltan jugadores y fechas, sobre todo recientes. No basta para rec
 
 ### Contraste entre openfootball y Wikipedia
 
-Se comparó el conjunto de marcadores de cada temporada (cuántos 1-0, cuántos 2-1…), **no partido a partido**. El cruce por partido es una prueba automática de la Fase 1.
+El proceso compara partido a partido todos los que están en las dos fuentes, desde 2012-13.
 
-- **UD Las Palmas:** sin diferencias, en casa y fuera, en las 11 temporadas cruzadas entre 2012-13 y 2024-25. Quedaron sin cruzar 2021-22 y 2022-23.
-- **Segunda 2014-15:** un partido distinto, que no es de la UD.
-- **Segunda 2020-21:** Wikipedia tiene una celda de más.
+- **Coinciden 11.447 marcadores y difiere uno:** Valladolid–Girona, de Segunda 2014-15. Wikipedia daba 1-0; el 2-1 de openfootball cuadra con la clasificación publicada.
+- **UD Las Palmas:** ninguna diferencia.
+- **Que coincidan no prueba que sean independientes:** openfootball no dice de dónde saca sus datos.
+
+### Contraste con la clasificación publicada
+
+La clasificación calculada desde los marcadores se compara con la que publica Wikipedia. El puesto coincide en los 1.260 casos de fútbol.
+
+Así aparecieron 15 marcadores erróneos en las tablas de Wikipedia. Se corrigieron con RSSSF u openfootball más la clasificación. Están en `config/correcciones.csv`; dos son de la UD. Lo que no se pudo aclarar está en `config/excepciones_calidad.csv`.
 
 ## 3. Fútbol: fuentes descartadas
 
@@ -95,7 +102,7 @@ Se comparó el conjunto de marcadores de cada temporada (cuántos 1-0, cuántos 
 | [schochastics/football-data](https://github.com/schochastics/football-data) | Se declara ODC-BY, pero no aclara el origen; acaba en 2023 | [Consultas 5](https://github.com/schochastics/football-data/issues/5) y [6](https://github.com/schochastics/football-data/issues/6), sin respuesta del autor |
 | [Sports Reference / FBref](https://www.sports-reference.com/data_use.html) | Pide permiso para crear webs o herramientas con sus datos | La página bloqueó la lectura directa; la cláusula se leyó en un buscador |
 
-Descartadas por no poder leer sus condiciones: [RFEF](https://rfef.es/es/aviso-legal) y [API-Football](https://www.api-football.com/terms) (error 403). De [football-data.org](https://docs.football-data.org/general/v4/policies.html) no se encontró permiso de redistribución. [RSSSF](https://www.rsssf.org/tabless/spanhist.html) permite copiar ese documento citando al autor, pero no se comprobó qué datos aporta: queda en reserva.
+Descartadas por no poder leer sus condiciones: [RFEF](https://rfef.es/es/aviso-legal) y [API-Football](https://www.api-football.com/terms) (error 403). De [football-data.org](https://docs.football-data.org/general/v4/policies.html) no se encontró permiso de redistribución.
 
 ## 4. Baloncesto: fichas
 
@@ -113,6 +120,8 @@ Licencia, acceso y obligaciones: los mismos que en fútbol.
 | EuroCup, varios artículos (en) | Partidos sueltos de 2009-10 a 2024-25 | Partido |
 
 Limitaciones: cita a acb.com y euroleague.net como origen. En octavos de EuroCup 2025 da una asistencia de 5.297 y la API oficial da 4.029, con el partido emparejado por orden y no por fecha. Otras 16 cifras contrastadas coincidieron.
+
+**Contraste de la ACB:** los marcadores se comparan con la tabla de liga regular de la propia Wikipedia. El Granca cuadra en las 12 temporadas. Hay 20 balances de otros equipos que no cuadran, por celdas que parecen cruzadas o por erratas. Solo se corrigió uno (Breogán–Andorra, 2025-26), porque Wikipedia en español lo confirma. El resto está en `config/excepciones_calidad.csv`. No hay una fuente ajena a Wikipedia para la ACB.
 
 ### Wikidata
 
@@ -146,10 +155,10 @@ Trae al Granca en Primera FEB. Sus [términos](https://www.thesportsdb.com/docs_
 | Bloque | Viabilidad | Detalle |
 |---|---|---|
 | Rendimiento, local y visitante | Sí | Desde 1996-97 en Primera y Segunda |
-| Rachas y evolución por jornada | Sí, desde 2012-13 | Antes no hay fechas. Desde 2025-26, solo donde haya otra fuente con fecha |
+| Rachas y evolución por jornada | Sí, de 2012-13 a 2024-25 | En 1999-00, 2000-01, 2002-03 y 2003-04 hay fechas en las fichas de Wikipedia de la UD, sin usar todavía. En Segunda 2025-26, las fechas desde noviembre son las previstas |
 | Montecarlo | Sí | Los partidos pendientes de 2026-27 salen de los huecos de la tabla |
-| Backtesting | Sí | Temporadas con fechas: 2012-13 a 2024-25 |
-| Jugadores canarios | Parcial | Solo recuento de **nacidos en Canarias**, donde haya plantilla documentada |
+| Backtesting | Sí | 2012-13 a 2025-26; en la última Segunda, con las fechas previstas desde noviembre |
+| Jugadores canarios | Parcial | Recuento de **nacidos en Canarias** en 10 temporadas: 2014-15 a 2024-25 sin 2018-19. Plantillas de Wikipedia y lugar de nacimiento de Wikidata |
 | Minutos de los canarios | **No** | Ninguna fuente apta da minutos por futbolista |
 | Asistencia de la UD | Parcial | Ver abajo |
 
@@ -157,28 +166,28 @@ Trae al Granca en Primera FEB. Sus [términos](https://www.thesportsdb.com/docs_
 
 ### Asistencia de la UD: partidos de liga en casa con cifra en Wikipedia
 
-| Temporada | Con cifra | Partidos listados |
+| Temporada | Con cifra | Partidos en casa |
 |---|---|---|
 | 2015-16 | 19 | 19 |
-| 2016-17 | 19 | 20 |
+| 2016-17 | 18 | 19 |
 | 2017-18 | 18 | 19 |
-| 2019-20 | 14 | 20 |
-| 2020-21 | 0 | 21 |
+| 2019-20 | 14 | 21 |
+| 2020-21 | 0 (a puerta cerrada) | 21 |
 | 2021-22 | 18 | 21 |
 | 2023-24 | 19 | 19 |
-| 2024-25 | 13 | 16 |
+| 2024-25 | 13 | 19 |
 
-El recuento es automático y puede incluir algún partido mal etiquetado: en 2016-17 salen 20 y deberían ser 19. La cifra de 2020-21 es cero en todos. Son cifras anunciadas: la fuente no distingue entre espectadores reales y entradas vendidas.
+Son cifras anunciadas: la fuente no distingue entre espectadores reales y entradas vendidas. El día y la hora salen de openfootball, porque 10 fichas de Wikipedia traen la fecha provisional.
 
 ## 7. Qué se puede hacer con el Granca
 
 | Bloque | Viabilidad | Detalle |
 |---|---|---|
 | Rendimiento colectivo, local y visitante | Sí | ACB 2014-15 a 2025-26 y Primera FEB 2026-27 |
-| Rachas y evolución por jornada | Solo 2025-26 | Las tablas no traen fechas |
-| Comparador de jugadores | Muy limitado | Solo la 2015-16, con medias. No permite evolución temporal |
+| Rachas y evolución por jornada | Solo 2015-16 y 2025-26 | Las tablas no traen fechas; esas dos temporadas tienen fichas de partido. Pendiente |
+| Comparador de jugadores | Muy limitado | Solo la 2015-16, con medias. Hecho con ese límite; no permite evolución temporal |
 | Mapa de tiros | **No** | Las coordenadas existen, pero sin permiso de uso. No se simulan |
-| Asistencia | Parcial | 2015-16, EuroLeague 2018-19 y ACB 2025-26. Descriptivo, sin conclusiones causales |
+| Asistencia | Parcial | 2015-16, EuroLeague 2018-19 y ACB 2025-26. Descriptivo, sin conclusiones causales. **Pendiente: no está en esta versión** |
 
 Alternativa al comparador y al mapa de tiros: centrar el módulo en el rendimiento colectivo de 12 temporadas de ACB, el descenso y el regreso. Si EuroLeague diera permiso por escrito, el comparador y el mapa pasarían a ser posibles.
 

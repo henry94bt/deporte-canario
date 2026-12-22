@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador de la clasificación | Deporte canario</title>
+<meta name="description" content="Probabilidades de ascenso y descenso de la UD Las Palmas y cuánto falla el modelo.">
+<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header><div class="caja"><a class="marca" href="index.html">Deporte canario</a><nav aria-label="Secciones"><ul><li><a href="ud.html">UD Las Palmas</a></li><li><a href="granca.html">Granca</a></li><li><a href="simulador.html" aria-current=page>Simulador</a></li><li><a href="asistencia.html">Asistencia</a></li><li><a href="metodologia.html">Metodología</a></li><li><a href="fuentes.html">Fuentes</a></li></ul></nav></div></header>
+<main class="caja" id="contenido">
+
+<h1>¿Dónde acabará la UD?</h1>
+<p class="entrada">Lo que queda de liga, jugado 20.000 veces. Parte de los 208 partidos con marcador publicado al 22 de diciembre de 2026 y caduca con la jornada siguiente.</p>
+<div class="filtros"><label>Equipo<select id="s-eq"></select></label></div>
+<div class="fichas" id="si-fichas"></div>
+<figure id="si-puesto"><h3>Probabilidad de acabar en cada puesto</h3><p class="sub">Liga regular. El playoff lo juegan del tercero al sexto.</p><div class="lienzo"></div><figcaption><span>Fuente: cálculo propio con marcadores de <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<figure id="si-puntos"><h3>Puntos al final de la liga</h3><p class="sub">Probabilidad de cada total de puntos.</p><div class="lienzo"></div><figcaption><span>Fuente: cálculo propio con marcadores de <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<h2>Equipos que estaban igual</h2>
+<p>Desde 2012-13, 84 equipos de Segunda tenían entre 25 y 29 puntos tras la jornada 19. Acabaron con 58 de media. 15 quedaron entre los seis primeros, 6 subieron y 3 bajaron. El modelo da a la UD algún punto más porque también cuenta sus temporadas anteriores.</p>
+<h2>Todos los equipos</h2>
+<div class="tabla" id="si-tabla"></div>
+<h2 id="error">Cuánto se equivoca</h2>
+<p>El modelo se probó con ocho temporadas que no se usaron para ajustarlo, de 2018-19 a 2025-26. Tras la jornada 19 de Segunda, falla de media en 5,3 puntos y 2,6 puestos por equipo. El margen de «8 de cada 10» acertó el 85 % de las veces.</p>
+<p>Depende mucho del año: el error fue de 3,2 puntos en 2020-21 y de 7,9 en 2025-26, cuando el margen solo acertó el 73 %.</p>
+<h3>Error medio en los puntos finales</h3>
+<div class="tabla" id="si-error"></div>
+<p>«Todos iguales» simula sin distinguir equipos. «Seguir al mismo ritmo» mantiene la media de puntos de cada uno. «Regresión» usa solo los puntos y la diferencia de goles hasta ese día.</p>
+<h3>Error medio en el puesto final</h3>
+<div class="tabla" id="si-error-puesto"></div>
+<p>En Primera, tras la jornada 30, el modelo acierta el puesto peor que alguna de las referencias sencillas.</p>
+<h3>Acierto en cada partido</h3>
+<p>El índice de Brier mide el error de las probabilidades: cuanto más bajo, mejor. La primera referencia usa solo la frecuencia de victorias, empates y derrotas. La segunda es un Elo: una puntuación por equipo que sube o baja con cada resultado.</p>
+<div class="tabla" id="si-brier"></div>
+<div class="aviso"><p><b>En Segunda, el modelo no es mejor que un Elo sencillo.</b> Mejora poco a las frecuencias (0,011) y empata con el Elo. En los 218 partidos de la UD en Segunda no hay ninguna mejora demostrada. En Primera sí mejora con claridad a las frecuencias, y por poco al Elo.</p></div>
+<p>También tiene un sesgo en Segunda: da al visitante un 27,5 % de victorias y fueron el 25,2 %; da un 29,4 % de empates y fueron el 30,4 %.</p>
+<figure id="si-calibra"><h3>Cuando dice 30 %, ¿pasa el 30 % de las veces?</h3><p class="sub">Cada punto agrupa pronósticos parecidos. Sobre la línea, el modelo acierta la frecuencia.</p><div class="lienzo"></div><figcaption><span>Fuente: cálculo propio con <a href="https://github.com/openfootball/espana">openfootball</a> (CC0) y <a href="https://en.wikipedia.org/wiki/UD_Las_Palmas">Wikipedia</a> (CC BY-SA 4.0). Datos al 22 de diciembre de 2026</span><button type="button">Ver tabla</button></figcaption></figure>
+<h3>Con la UD, a mitad de temporada</h3>
+<div class="tabla" id="si-ud"></div>
+<h2>Qué no sabe el modelo</h2>
+<p>Solo conoce marcadores. No tiene en cuenta lesiones, fichajes, jugadores sancionados, cambios de entrenador ni el calendario. Los equipos sin historial en las cuatro últimas temporadas parten de la media de su liga. Las sanciones de puntos ya publicadas sí se aplican.</p>
+</main>
+<footer><div class="caja"><p>Datos de la UD y del simulador al 22 de diciembre de 2026; de la Primera FEB, al 21 de diciembre de 2026. Datos derivados de Wikipedia bajo licencia CC BY-SA 4.0. Proyecto independiente, sin relación con los clubes ni con las ligas.</p></div></footer>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

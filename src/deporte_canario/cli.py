@@ -5,7 +5,7 @@ import logging
 
 def main() -> None:
     p = argparse.ArgumentParser(prog="deporte-canario")
-    p.add_argument("paso", choices=["ingesta", "construir", "backtest", "proyeccion", "todo"])
+    p.add_argument("paso", choices=["ingesta", "construir", "backtest", "proyeccion", "web", "graficos", "todo"])
     p.add_argument("--actualizar", action="store_true",
                    help="vuelve a pedir los artículos de la temporada en curso")
     a = p.parse_args()
@@ -22,6 +22,12 @@ def main() -> None:
     if a.paso in ("proyeccion", "todo"):
         from .proyeccion import proyectar
         proyectar()
+    if a.paso in ("web", "todo"):
+        from .web import generar
+        generar()
+    if a.paso == "graficos":  # aparte de «todo»: necesita Playwright y su navegador
+        from .graficos import generar as pintar
+        pintar()
 
 
 if __name__ == "__main__":

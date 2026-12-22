@@ -6,7 +6,7 @@ import duckdb
 import pytest
 
 from deporte_canario import calidad, construir, ingesta
-from deporte_canario.config import BASE, BRONZE, RAIZ
+from deporte_canario.config import BASE, BRONZE, GOLD, RAIZ, SILVER
 
 
 @pytest.fixture(scope="module")
@@ -66,3 +66,30 @@ def test_los_filiales_existen():
     from deporte_canario.modelo import FILIALES
     from deporte_canario.silver import equipos
     assert FILIALES <= set(equipos().equipo_id)
+
+
+def test_desempate_por_subgrupos(con):
+    # 2013-14: cuatro equipos a 51 puntos. Girona y Ponferradina siguen iguales tras la liguilla
+    # de cuatro y decide el duelo entre los dos, que ganó el Girona.
+    g, p = (con.execute("""SELECT puesto FROM clasificacion WHERE competicion_id = 'segunda'
+        AND temporada = 2013 AND equipo_id = ?""", [e]).fetchone()[0] for e in ("girona", "ponferradina"))
+    assert g < p
+
+
+def test_puestos_sin_excepciones():
+    assert "07_puesto_como_el_publicado" not in calidad.excepciones()
+
+
+def test_si_falla_la_calidad_no_se_toca_nada(monkeypatch):
+    def mal(_):
+        raise calidad.CalidadError("prueba")
+    antes = {f: f.stat().st_mtime_ns for d in (BASE.parent, SILVER, GOLD) for f in d.glob("*.*")}
+    monkeypatch.setattr(calidad, "comprobar", mal)
+    with pytest.raises(calidad.CalidadError):
+        construir.construir()
+    assert antes == {f: f.stat().st_mtime_ns for d in (BASE.parent, SILVER, GOLD) for f in d.glob("*.*")}
+
+
+def test_la_asistencia_usa_la_fecha_del_partido(con):
+    assert con.execute("""SELECT count(*) FROM fact_asistencia a JOIN fact_partido p USING (partido_id)
+        WHERE a.fecha IS DISTINCT FROM p.fecha""").fetchone()[0] == 0

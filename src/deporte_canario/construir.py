@@ -1,11 +1,19 @@
 """Silver -> gold -> DuckDB, y controles de calidad. Si un control falla, no hay base."""
+import time
+
 import duckdb
 import numpy as np
 import pandas as pd
 
 from .clasificacion import ordenar
-from .config import BASE, GOLD, SILVER, SQL, log
-from .silver import construir_silver
+from .config import BASE, GOLD, SQL, log
+from .silver import construir_silver, guardar
+
+
+CLAVES = {"fact_asistencia": "partido_id", "clasificacion": "competicion_id, temporada, equipo_id",
+          "fact_equipo_partido": "partido_id, equipo_id",
+          "agg_equipo_temporada": "competicion_id, temporada, equipo_id",
+          "agg_equipo_campo": "competicion_id, temporada, equipo_id, en_casa"}
 
 
 def clasificaciones(partidos: pd.DataFrame, publicada: pd.DataFrame) -> pd.DataFrame:
@@ -39,25 +47,41 @@ def construir() -> None:
     con = duckdb.connect(str(provisional))
     try:
         con.execute("CREATE SCHEMA silver")
-        for nombre in tablas:
-            ruta = (SILVER / f"{nombre}.parquet").as_posix()
-            con.execute(f"CREATE TABLE silver.{nombre} AS SELECT * FROM read_parquet('{ruta}')")
+        for nombre, tabla in tablas.items():
+            con.register("t", tabla)
+            con.execute(f"CREATE TABLE silver.{nombre} AS SELECT * FROM t")
+            con.unregister("t")
         for archivo in sorted((SQL / "gold").glob("*.sql")):
             con.execute(archivo.read_text(encoding="utf-8"))
         con.register("c", clasificacion)
         con.execute("CREATE TABLE clasificacion AS SELECT * FROM c")
         con.unregister("c")
         con.execute("""CREATE TABLE fact_asistencia AS
-            SELECT partido_id, temporada, fecha_ficha AS fecha, hora_ficha AS hora, asistencia,
+            SELECT partido_id, temporada, fecha::DATE AS fecha, hora AS hora_peninsular, asistencia::INTEGER AS asistencia,
                    puerta_cerrada, revision AS revision_wikipedia
             FROM silver.asistencia_ud
             WHERE asistencia IS NOT NULL AND partido_id IS NOT NULL AND marcador_coincide""")
+        for tabla, clave in CLAVES.items():
+            con.execute(f"ALTER TABLE {tabla} ADD PRIMARY KEY ({clave})")
         from .calidad import comprobar
-        comprobar(con)
+        try:
+            comprobar(con)
+        except Exception:
+            con.close()
+            provisional.unlink(missing_ok=True)     # nada a medias: silver, gold y base siguen como estaban
+            raise
+        guardar(tablas)
         GOLD.mkdir(parents=True, exist_ok=True)
         for (t,) in con.execute("SELECT table_name FROM duckdb_tables() WHERE schema_name='main'").fetchall():
             con.execute(f"COPY (SELECT * FROM {t} ORDER BY ALL) TO '{(GOLD / t).as_posix()}.parquet'")
     finally:
         con.close()
-    provisional.replace(BASE)
+    for intento in range(20):      # en Windows falla mientras alguien tenga la base abierta
+        try:
+            provisional.replace(BASE)
+            break
+        except PermissionError:
+            if intento == 19:
+                raise RuntimeError(f"Cierra los programas que usan {BASE} y repite") from None
+            time.sleep(1)
     log.info("base lista: %s", BASE)

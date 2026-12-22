@@ -1,0 +1,42 @@
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fuentes/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fuentes/poppins-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:light;--fondo:#F7F3EC;--papel:#FFFDF9;--tinta:#0A3440;--suave:#4C6870;--linea:#DDD6C9;--ocre:#C46E14;--ocre-luz:#F0A840;--azul:#0080A0;--gris:#A9B4B5}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 1rem/1.6 Poppins,system-ui,sans-serif}
+a{color:#8F4D08;text-underline-offset:3px}a:hover{color:var(--tinta)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.salto{position:absolute;left:-999px}.salto:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:9}
+header{background:var(--tinta);color:var(--fondo)}
+header .caja{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;padding-block:.9rem}
+header a{color:var(--fondo);text-decoration:none}
+.marca{font-weight:600;font-size:1.1rem}
+nav ul{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;list-style:none;margin:0;padding:0;font-size:.92rem}
+nav a{display:inline-block;padding:.35rem 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ocre-luz)}nav a[aria-current]{border-color:var(--ocre-luz)}
+.caja{max-width:68rem;margin-inline:auto;padding-inline:1.25rem}
+main{padding-block:2.5rem 4rem}
+h1{font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.12;margin:0 0 1rem;max-width:22ch;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.45rem;line-height:1.25;margin:3.2rem 0 .6rem;text-wrap:balance}
+h3{font-size:1.08rem;margin:1.8rem 0 .3rem}
+p,li{max-width:66ch}.entrada{font-size:1.14rem;color:var(--suave)}
+.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:0;border-block:1px solid var(--linea);margin:1.6rem 0}
+.fichas div{padding:1rem 1rem 1rem 0}.fichas b{display:block;font-size:1.75rem;font-weight:600;line-height:1.2}.fichas span{font-size:.86rem;color:var(--suave)}
+figure{margin:1.4rem 0 2.4rem;background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:1.2rem 1.2rem .9rem}
+figure h3{margin:0;font-size:1.12rem;line-height:1.3}figure .sub{margin:.15rem 0 .8rem;color:var(--suave);font-size:.92rem}
+figcaption{display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:space-between;font-size:.8rem;color:var(--suave);margin-top:.6rem}
+figure button{font:inherit;background:none;border:0;padding:0;color:#8F4D08;text-decoration:underline;cursor:pointer}
+.leyenda{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;font-size:.86rem;margin:0 0 .5rem}.leyenda i{display:inline-block;width:.75rem;height:.75rem;border-radius:2px;margin-right:.4rem}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:400 12px Poppins,system-ui,sans-serif;fill:var(--suave)}svg .fuerte{fill:var(--tinta);font-weight:600}
+.zona{fill:transparent}.zona:hover{fill:rgba(10,52,64,.05)}
+#globo{position:fixed;pointer-events:none;background:var(--tinta);color:var(--fondo);font-size:.84rem;line-height:1.45;padding:.5rem .7rem;border-radius:4px;max-width:17rem;z-index:5;white-space:pre-line}
+.filtros{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;margin:1.2rem 0}.filtros label{font-size:.86rem;color:var(--suave)}
+select{display:block;font:inherit;font-size:1rem;color:var(--tinta);background:var(--papel);border:1px solid var(--gris);border-radius:4px;padding:.45rem .6rem;max-width:100%}
+.tabla{overflow-x:auto}table{border-collapse:collapse;font-size:.88rem;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.42rem .7rem .42rem 0;text-align:right;border-bottom:1px solid var(--linea);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:600}
+tr.yo td{font-weight:600;background:#FBEBD0}.texto td,.texto th{text-align:left;white-space:normal;vertical-align:top}
+.aviso{border-left:4px solid var(--ocre-luz);padding:.1rem 0 .1rem 1rem;margin:1.4rem 0}
+.indice{list-style:none;padding:0;margin:1.5rem 0;border-top:1px solid var(--linea)}.indice li{border-bottom:1px solid var(--linea);max-width:none;padding:1rem 0}.indice a{font-weight:600;font-size:1.1rem}
+footer{border-top:1px solid var(--linea);font-size:.86rem;color:var(--suave);padding-block:1.5rem 2.5rem}
+@media(max-width:40rem){figure{margin-inline:-.6rem;padding-inline:.8rem}.fichas div{padding-right:.6rem}}
+@media print{nav,.filtros,figure button{display:none}}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metodología | Deporte canario</title>
+<meta name="description" content="Cómo se obtienen, limpian y comprueban los datos, y cómo funciona el simulador.">
+<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header><div class="caja"><a class="marca" href="index.html">Deporte canario</a><nav aria-label="Secciones"><ul><li><a href="ud.html">UD Las Palmas</a></li><li><a href="granca.html">Granca</a></li><li><a href="simulador.html">Simulador</a></li><li><a href="asistencia.html">Asistencia</a></li><li><a href="metodologia.html" aria-current=page>Metodología</a></li><li><a href="fuentes.html">Fuentes</a></li></ul></nav></div></header>
+<main class="caja" id="contenido">
+
+<h1>Metodología</h1>
+<p class="entrada">Todo sale de un proceso en Python y SQL que se puede repetir desde cero.</p>
+<h2>De la fuente a la página</h2>
+<p>Los originales se guardan sin tocar, con su dirección, su versión, su licencia y una huella que detecta cambios. Después se unifican los nombres de los equipos y se cruzan las fuentes. Las tablas finales viven en una base DuckDB.</p>
+<h2>Controles</h2>
+<ul>
+<li>Más de 11.000 partidos de fútbol tienen marcador en dos fuentes. Solo uno no coincidía.</li>
+<li>La clasificación se calcula desde los partidos y se compara con la publicada. Los 1.260 puestos de fútbol coinciden.</li>
+<li>En la ACB hay 20 balances que no cuadran con la tabla publicada, ninguno del Granca. Están documentados uno a uno.</li>
+<li>Las correcciones están en un archivo aparte. Cada una necesita dos fuentes que la respalden.</li>
+<li>Si una regla falla, la base no se actualiza.</li>
+</ul>
+<h2>Definiciones</h2>
+<div class="tabla"><table class="texto"><tr><th>Medida</th><th>Cómo se calcula</th></tr>
+<tr><td>Puntos por partido</td><td>Tres por victoria y uno por empate, entre partidos jugados. Sin sanciones.</td></tr>
+<tr><td>Puesto</td><td>Puntos, puntos en los enfrentamientos directos, diferencia en ellos, diferencia general y goles a favor. Si un criterio separa a alguno, se vuelve a empezar con los que siguen igualados.</td></tr>
+<tr><td>Racha</td><td>Partidos de liga seguidos, por fecha, dentro de una temporada.</td></tr>
+<tr><td>Nacido en Canarias</td><td>Lugar de nacimiento en Wikidata situado en Canarias.</td></tr>
+<tr><td>Por 40 minutos</td><td>Media por partido entre minutos por partido, por 40.</td></tr>
+<tr><td>Puntos esperados</td><td>Media de puntos en todas las simulaciones.</td></tr>
+<tr><td>8 de cada 10</td><td>Entre los percentiles 10 y 90 de las simulaciones.</td></tr></table></div>
+<h2>El simulador</h2>
+<p>Cada equipo tiene una fuerza en ataque y otra en defensa, estimadas con los goles de la temporada en curso y de las tres anteriores. Cada temporada hacia atrás pesa la mitad que la siguiente. Con esas fuerzas y la ventaja de jugar en casa se calcula la probabilidad de cada marcador (regresión de Poisson penalizada con la corrección de Dixon y Coles).</p>
+<p>Cada bloque de simulaciones usa unas fuerzas algo distintas, dentro de su margen de error, para no dar una seguridad falsa. El playoff se juega a doble partido, con prórroga y, si persiste el empate, pasa el mejor clasificado. Los filiales no pueden subir.</p>
+<h2>La validación</h2>
+<p>El peso de las temporadas y la penalización se eligieron con las ligas de 2012-13 a 2017-18. El error se midió después con las de 2018-19 a 2025-26. En cada momento, el modelo solo ve los partidos ya jugados en esa fecha. En la Segunda 2025-26, desde noviembre, esa fecha es la prevista en el calendario.</p>
+</main>
+<footer><div class="caja"><p>Datos de la UD y del simulador al 22 de diciembre de 2026; de la Primera FEB, al 21 de diciembre de 2026. Datos derivados de Wikipedia bajo licencia CC BY-SA 4.0. Proyecto independiente, sin relación con los clubes ni con las ligas.</p></div></footer>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

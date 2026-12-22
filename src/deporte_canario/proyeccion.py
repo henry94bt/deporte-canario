@@ -6,18 +6,25 @@ import pandas as pd
 
 from . import modelo
 from .backtest import PARAMETROS, cargar
-from .config import CONFIG, GOLD, log
+from .config import CONFIG, GOLD, SILVER, log
 
 N_SIM = 20_000
+MUESTRAS = 1_000      # juegos de fuerzas distintos entre los que se reparten las simulaciones
 
 
 def proyectar(n_sim: int = N_SIM, semilla: int = 2026) -> tuple[pd.DataFrame, pd.DataFrame]:
     p, t = cargar(), CONFIG["general"]["temporada_actual"]
     liga = p[(p.temporada == t) & (p.competicion_id == "segunda")]
     parametros = modelo.Parametros(**json.loads(PARAMETROS.read_text(encoding="utf-8")))
-    a = modelo.ajustar(p[p.jugado], t, {e: "segunda" for e in liga.local_id}, parametros)
-    eq, puntos, puesto = modelo.simular(a, liga, False, n_sim, semilla)
-    directo, playoff, sube = modelo.ascensos(a, eq, puesto, semilla)
+    division = dict(zip(*p.loc[p.temporada == t, ["local_id", "competicion_id"]].to_numpy().T))
+    a = modelo.ajustar(p[p.jugado], t, division, parametros)
+    publicada = pd.read_parquet(SILVER / "clasificacion_publicada.parquet").query(
+        "competicion_id == 'segunda' and temporada == @t").set_index("equipo_id").ajuste_puntos
+    sanciones = np.array([int(publicada.get(e, 0)) for e in sorted(set(liga.local_id))])
+    if sanciones.any():
+        log.warning("sanciones de puntos aplicadas: %s", publicada[publicada != 0].to_dict())
+    eq, puntos, puesto = modelo.simular(a, liga, False, n_sim, semilla, MUESTRAS, ajuste_puntos=sanciones)
+    directo, playoff, sube = modelo.ascensos(a, eq, puesto, semilla, MUESTRAS)
     filas, dist = [], []
     for k, e in enumerate(eq):
         q = np.percentile(puntos[:, k], [5, 10, 25, 50, 75, 90, 95])

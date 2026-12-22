@@ -1,5 +1,6 @@
 """Capa silver: partidos normalizados, con una fila por partido y la fuente de cada dato."""
 import json
+import re
 
 import pandas as pd
 
@@ -56,9 +57,13 @@ def _de_wikipedia(traducir) -> tuple[pd.DataFrame, pd.DataFrame]:
                     revision=str(art["revision"])))
             tabla = BRONZE / "wikipedia" / f"tabla-{carpeta}" / archivo.name
             origen = _articulo(carpeta, tabla) if tabla.exists() else art
-            # En baloncesto el balance publicado mezcla liga regular y eliminatorias.
-            if deporte == "futbol":
-                for f in parseo.wikipedia_clasificacion(origen["wikitexto"]):
+            texto = origen["wikitexto"]
+            if deporte == "baloncesto" and origen is art:
+                # Solo la primera tabla es de liga regular; las otras suman eliminatorias. En 2026-27
+                # de Primera FEB también es la primera.
+                texto = texto.split("Sports table")[1] if t in (2014, 2026) else ""
+            if texto:
+                for f in parseo.wikipedia_clasificacion(texto):
                     clasif.append(dict(competicion_id=comp, temporada=t,
                                        revision=str(origen["revision"]),
                                        equipo_id=traducir(deporte, f.pop("equipo")), **f))
@@ -70,7 +75,9 @@ def _de_openfootball(traducir) -> pd.DataFrame:
     for archivo in sorted((BRONZE / "openfootball").rglob("*.txt")):
         t = int(archivo.parent.name[:4])
         comp = "primera" if archivo.name.startswith("1") else "segunda"
-        partidos, _ = parseo.openfootball(archivo.read_text(encoding="utf-8"), t)
+        partidos, raras = parseo.openfootball(archivo.read_text(encoding="utf-8"), t)
+        if perdidos := [r for r in raras if re.search(r"\s(v|\d+-\d+)\s", r)]:
+            raise ValueError(f"{archivo}: líneas con pinta de partido sin leer: {perdidos[:3]}")
         for p in partidos:
             loc, vis = traducir("futbol", p["local"]), traducir("futbol", p["visitante"])
             filas.append(dict(partido_id=_partido_id(comp, t, loc, vis), jornada=p["jornada"],
@@ -86,6 +93,7 @@ def _asistencia_ud() -> pd.DataFrame:
         t, art = int(archivo.stem[:4]), _articulo("ud", archivo)
         for f in parseo.wikipedia_fichas(art["wikitexto"]):
             # Liga: la ronda es solo el número de jornada. En casa: la UD es el local.
+            f["ronda"] = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", f["ronda"])   # derbi: [[…|6]]
             if not f["ronda"].isdigit() or "Las Palmas" not in f["local"] or not f["fecha"]:
                 continue
             filas.append(dict(temporada=t, fecha_ficha=f["fecha"], hora_ficha=f["hora"],
@@ -95,15 +103,38 @@ def _asistencia_ud() -> pd.DataFrame:
     return pd.DataFrame(filas)
 
 
+def _plantillas_ud() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Jugadores y su presencia en la plantilla del primer equipo, temporada a temporada."""
+    ficha = json.loads((BRONZE / "wikidata" / "jugadores_ud.json").read_text(encoding="utf-8"))
+    jugadores, plantillas = {}, []
+    for archivo in sorted((BRONZE / "wikipedia" / "ud").glob("*.json")):
+        if int(archivo.stem[:4]) < 2014:   # 2002-03 enlaza a páginas de nombres de pila, no a jugadores
+            continue
+        art = _articulo("ud", archivo)
+        for titulo in parseo.wikipedia_plantilla(art["wikitexto"]):
+            d = ficha.get(titulo, {})
+            clave = d.get("wikidata") or f"sin-ficha:{titulo}"
+            jugadores.setdefault(clave, dict(
+                jugador_id=clave, nombre=titulo.split(" (")[0], nacimiento=d.get("nacimiento"),
+                lugar_nacimiento=d.get("lugar"), nacido_en_canarias=d.get("en_canarias")))
+            plantillas.append(dict(temporada=int(archivo.stem[:4]), jugador_id=clave,
+                                   revision=str(art["revision"])))
+    j = pd.DataFrame(jugadores.values())
+    j["nacido_en_canarias"] = j.nacido_en_canarias.astype("boolean")
+    return j, pd.DataFrame(plantillas).drop_duplicates(["temporada", "jugador_id"])
+
+
 def _enlazar_asistencia(fichas: pd.DataFrame, p: pd.DataFrame) -> pd.DataFrame:
     """Une cada ficha a su partido por temporada y jornada, y exige el mismo marcador."""
     casa = p.loc[(p.local_id == CONFIG["general"]["equipo_futbol"]) & p.jornada.notna(),
-                 ["partido_id", "temporada", "jornada", "fecha", "pl", "pv"]]
+                 ["partido_id", "temporada", "jornada", "fecha", "hora", "pl", "pv"]]
     a = fichas.merge(casa, left_on=["temporada", "jornada_ficha"],
                      right_on=["temporada", "jornada"], how="left")
     a["marcador_coincide"] = (a.gf == a.pl) & (a.gc == a.pv)
     a["puerta_cerrada"] = a.asistencia == 0
-    return a.drop(columns=["jornada", "pl", "pv", "fecha"])
+    # La ficha trae a veces la fecha provisional o la hora canaria: mandan las de openfootball.
+    a["fecha_distinta"] = a.fecha.notna() & (a.fecha != a.fecha_ficha)
+    return a.drop(columns=["jornada", "pl", "pv"])
 
 
 def _corregir(p: pd.DataFrame) -> pd.DataFrame:
@@ -115,6 +146,7 @@ def _corregir(p: pd.DataFrame) -> pd.DataFrame:
             raise ValueError(f"La corrección de {c.partido_id} ya no encaja con el original: revísala")
         p.loc[fila, ["pl", "pv", "corregido"]] = [c.pl, c.pv, True]
     p["corregido"] = p.corregido.astype(bool)
+    p.loc[p.corregido, "fuente_marcador"] = "config/correcciones.csv"
     return p
 
 
@@ -151,8 +183,15 @@ def construir_silver() -> dict[str, pd.DataFrame]:
     eq = equipos()[["equipo_id", "deporte", "nombre"]].drop_duplicates()
     tablas = dict(equipos=eq, partidos=p, clasificacion_publicada=clasif,
                   discrepancias=discrepancias, asistencia_ud=_enlazar_asistencia(_asistencia_ud(), p))
+    tablas["jugadores_ud"], tablas["plantillas_ud"] = _plantillas_ud()
+    granca = _articulo("granca", BRONZE / "wikipedia" / "granca" / "2015-16.json")
+    tablas["medias_granca"] = pd.DataFrame(parseo.wikipedia_medias_acb(granca["wikitexto"])).assign(
+        temporada=2015, competicion_id="acb", revision=str(granca["revision"]))
+    return tablas
+
+
+def guardar(tablas: dict[str, pd.DataFrame]) -> None:
     SILVER.mkdir(parents=True, exist_ok=True)
     for nombre, tabla in tablas.items():
         tabla.to_parquet(SILVER / f"{nombre}.parquet", index=False)
         log.info("silver.%s: %s filas", nombre, len(tabla))
-    return tablas

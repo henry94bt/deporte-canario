@@ -33,3 +33,4 @@ def test_ajuste_de_puntos():
     gl, gv = liga(2, [(0, 1, 2, 0), (1, 0, 0, 0)])
     puntos, puesto = ordenar(gl, gv, np.array([-6, 0]))
     assert puntos[0].tolist() == [-2, 1] and puesto[0].tolist() == [2, 1]
+

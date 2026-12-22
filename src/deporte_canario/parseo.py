@@ -97,7 +97,8 @@ def wikipedia_clasificacion(texto: str) -> list[dict]:
     for cod, nombre in nombres.items():
         v = {}
         for campo in ("win", "draw", "loss", "gf", "ga", "adjust_points"):
-            m = re.search(rf"\|\s*{campo}_{cod}\s*=\s*([+−-]?\d+)", texto)
+            nombre_campo = {"gf": "(?:gf|pf)", "ga": "(?:ga|pa)"}.get(campo, campo)   # pf, pa: baloncesto
+            m = re.search(rf"\|\s*{nombre_campo}_{cod}\s*=\s*([+−-]?\d+)", texto)
             v[campo] = int(m[1].replace("−", "-")) if m else None
         if v["win"] is None:
             continue
@@ -132,4 +133,49 @@ def wikipedia_fichas(texto: str) -> list[dict]:
             gl=int(g[1]) if g else None, gv=int(g[2]) if g else None,
             estadio=re.sub(r"[\[\]]", "", campo.get("stadium", "").split("|")[0]),
             asistencia=int(re.sub(r"\D", "", a[1])) if a else None))
+    return filas
+
+
+_SECCIONES_PLANTILLA = ("first-team squad", "first team squad", "first team", "squad", "players",
+                        "appearances and goals", "squad statistics", "statistics", "overall")
+
+
+def wikipedia_plantilla(texto: str) -> list[str]:
+    """Artículos enlazados en la plantilla del primer equipo. Excluye filial y cedidos."""
+    trozos = re.split(r"\n(=+)\s*([^=\n]+?)\s*\1[^\n]*", "\n" + texto)
+    secciones = list(zip(trozos[2::3], trozos[3::3]))
+    for patron in (r"(?i)\{\{\s*(?:e?fs player|football squad player|extended football squad player)\b(.*)",
+                   r'(?m)^\|.*?align="left"\s*\|(.*)$'):
+        for titulo, cuerpo in secciones:
+            if titulo.strip().lower() not in _SECCIONES_PLANTILLA:
+                continue
+            enlaces = []
+            for fila in re.findall(patron, cuerpo):
+                fila = re.sub(r"\{\{[^{}]*\}\}", "", fila)
+                m = re.search(r"name\s*=\s*[^\[|]*\[\[([^|\]#]+)", fila) or re.search(r"\[\[([^|\]#:]+)", fila)
+                if m:
+                    enlaces.append(m[1].strip())
+            if len(enlaces) >= 15:
+                return list(dict.fromkeys(enlaces))
+    return []
+
+
+_ESTADISTICAS = ["partidos", "titular", "minutos", "pct_tiros", "pct_triples", "pct_libres", "rebotes",
+                 "asistencias", "robos", "tapones", "puntos", "valoracion"]
+
+
+def wikipedia_medias_acb(texto: str) -> list[dict]:
+    """Medias por partido de cada jugador en la liga ACB (sección Statistics > Liga ACB)."""
+    estad = texto[texto.index("==Statistics=="):]
+    tabla = estad[estad.index("===Liga ACB==="):]
+    tabla = tabla[:tabla.index("\n|}")]
+    filas = []
+    for trozo in tabla.split("\n|-")[2:]:
+        nombre = re.search(r"\{\{sortname\|([^|}]+)\|([^|}]+)", trozo) or re.search(r"\[\[(?:[^|\]]*\|)?([^\]]+)()\]\]", trozo)
+        celdas = trozo.strip().split("\n")[-1].lstrip("| ").split("||")
+        if not nombre or len(celdas) != len(_ESTADISTICAS):
+            continue
+        v = [re.sub(r"[^\d.\-−]", "", c).replace("−", "-") for c in celdas]
+        filas.append(dict(jugador=f"{nombre[1]} {nombre[2]}".strip(),
+                          **{k: float(x) if x not in ("", "-") else None for k, x in zip(_ESTADISTICAS, v)}))
     return filas
