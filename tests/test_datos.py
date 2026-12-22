@@ -60,3 +60,9 @@ def test_ud_temporada_conocida(con):
 def test_rachas_solo_con_fechas_confirmadas(con):
     assert con.execute("""SELECT count(*) FROM agg_rachas
         WHERE competicion_id = 'segunda' AND temporada >= 2025""").fetchone()[0] == 0
+
+
+def test_los_filiales_existen():
+    from deporte_canario.modelo import FILIALES
+    from deporte_canario.silver import equipos
+    assert FILIALES <= set(equipos().equipo_id)

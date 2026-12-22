@@ -5,7 +5,7 @@ import logging
 
 def main() -> None:
     p = argparse.ArgumentParser(prog="deporte-canario")
-    p.add_argument("paso", choices=["ingesta", "construir", "todo"])
+    p.add_argument("paso", choices=["ingesta", "construir", "backtest", "proyeccion", "todo"])
     p.add_argument("--actualizar", action="store_true",
                    help="vuelve a pedir los artículos de la temporada en curso")
     a = p.parse_args()
@@ -16,6 +16,12 @@ def main() -> None:
     if a.paso in ("construir", "todo"):
         from .construir import construir
         construir()
+    if a.paso in ("backtest", "todo"):
+        from .backtest import ejecutar
+        ejecutar()
+    if a.paso in ("proyeccion", "todo"):
+        from .proyeccion import proyectar
+        proyectar()
 
 
 if __name__ == "__main__":
