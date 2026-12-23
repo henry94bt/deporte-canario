@@ -31,7 +31,7 @@ def precedentes(margen: int = 2) -> dict:
     llevan = con_jornada[con_jornada.jornada <= n].groupby(["temporada", "e"]).pts.sum()
     tabla = pd.read_parquet(GOLD / "clasificacion.parquet").query("competicion_id == 'segunda'")
     final = tabla.set_index(["temporada", "equipo_id"])
-    primera = set(zip(*p.loc[p.competicion_id == "primera", ["temporada", "local_id"]].to_numpy().T))
+    primera = set(zip(*p.loc[p.competicion_id == "primera", ["temporada", "local_id"]].to_numpy().T, strict=True))
     parecidos = llevan[(llevan - puntos).abs() <= margen].index
     f = final.loc[parecidos]
     ultimos = tabla.groupby("temporada").equipo_id.size()
@@ -52,7 +52,7 @@ def resumen() -> dict:
         mejora = _intervalo(d.bb - d.bm, d.temporada)
         partidos.append(dict(grupo=nombre, partidos=len(d), brier=d.bm.mean(), brier_base=d.bb.mean(),
                              mejora=mejora[0], mejora_lo=mejora[1], mejora_hi=mejora[2],
-                             **dict(zip(("elo", "elo_lo", "elo_hi"), _intervalo(d.be - d.bm, d.temporada))),
+                             **dict(zip(("elo", "elo_lo", "elo_hi"), _intervalo(d.be - d.bm, d.temporada), strict=True)),
                              brier_elo=d.be.mean()))
     finales = []
     for (comp, corte), d in li.groupby(["competicion_id", "corte"]):
@@ -69,7 +69,7 @@ def resumen() -> dict:
     q["tramo"] = pd.cut(q.p, np.arange(0, 1.01, 0.1))
     cal = q.groupby(["comp", "tramo"], observed=True).agg(p=("p", "mean"), y=("y", "mean"), n=("y", "size")).reset_index()
     sesgo = [dict(competicion=c, resultado=r, modelo=d[col].mean(), real=(d.resultado == i).mean())
-             for c, d in m.groupby("competicion_id") for i, (r, col) in enumerate(zip(("Gana el local", "Empate", "Gana el visitante"), columnas))]
+             for c, d in m.groupby("competicion_id") for i, (r, col) in enumerate(zip(("Gana el local", "Empate", "Gana el visitante"), columnas, strict=True))]
     anual = [dict(competicion=c, temporada=int(t), mae=(d.puntos_modelo - d.puntos_reales).abs().mean(), cobertura=d.dentro_puntos_80.mean())
              for (c, t), d in li[li.corte == 19].groupby(["competicion_id", "temporada"])]
     s = li[li.competicion_id == "segunda"]

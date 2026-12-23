@@ -9,7 +9,6 @@ from .clasificacion import ordenar
 from .config import BASE, GOLD, SQL, log
 from .silver import construir_silver, guardar
 
-
 CLAVES = {"fact_asistencia": "partido_id", "clasificacion": "competicion_id, temporada, equipo_id",
           "fact_equipo_partido": "partido_id, equipo_id",
           "agg_equipo_temporada": "competicion_id, temporada, equipo_id",

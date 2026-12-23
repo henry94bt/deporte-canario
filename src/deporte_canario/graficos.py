@@ -63,7 +63,7 @@ def _derbi(x):
     for q in (-3, -2, -1, 0, 1, 2, 3):
         s += f'<line x1="0" x2="{W}" y1="{c - q * k}" y2="{c - q * k}" stroke="{GRIS if q == 0 else "#DDD6C9"}" stroke-width="{2.5 if q == 0 else 1.5}"/>'
     ant = None
-    for i, (q, p) in enumerate(zip(d, x)):
+    for i, (q, p) in enumerate(zip(d, x, strict=True)):
         cx = a * i + 4
         if q > 0:
             s += _barra(cx, c - q * k, a - 8, q * k, OCRE)
@@ -118,7 +118,7 @@ def piezas(d: dict) -> dict[str, str]:
         yy = 30 + i * 38
         puesto += f'<rect x="650" y="{yy - 18}" width="22" height="22" rx="3" fill="{c}"/>' + _t(684, yy + 2, t, 24, OSCURO, "start")
 
-    paso, cruces = W / len(mitad), ""
+    cruces = ""
     yy = lambda q: H - 60 - (q - 20) / 60 * (H - 130)
     for q in (20, 40, 60, 80):
         cruces += f'<line x1="50" x2="{W}" y1="{yy(q)}" y2="{yy(q)}" stroke="#DDD6C9" stroke-width="1.5"/>' + _t(36, yy(q) + 8, q, 22, ancla="end")

@@ -34,7 +34,7 @@ def test_el_mejor_gana_mas(ajuste):
     pares = [(x, y) for x in otros for y in otros if x != y]
     a_casa = modelo.probabilidades(ajuste, ["a"] * 7, otros, False)
     a_fuera = modelo.probabilidades(ajuste, otros, ["a"] * 7, False)
-    resto = modelo.probabilidades(ajuste, *zip(*pares), False)
+    resto = modelo.probabilidades(ajuste, *zip(*pares, strict=True), False)
     assert np.allclose(resto.sum(1), 1)
     assert a_casa[:, 0].mean() > resto[:, 0].mean() + 0.1
     assert a_fuera[:, 2].mean() > resto[:, 2].mean() + 0.1
