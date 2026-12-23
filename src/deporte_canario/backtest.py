@@ -53,7 +53,7 @@ def conocido(p: pd.DataFrame, temporada: int, corte) -> pd.DataFrame:
 
 def _division(p, temporada):
     t = p[p.temporada == temporada]
-    return dict(zip(t.local_id, t.competicion_id))
+    return dict(zip(t.local_id, t.competicion_id, strict=True))
 
 
 def _resultado(d):
@@ -160,7 +160,7 @@ def afinar(ex) -> modelo.Parametros:
     trozos = list(ex.map(_predicciones, tareas, chunksize=2))
     tabla = []
     for r in rejilla:
-        d = pd.concat([x for (_, q), x in zip(tareas, trozos) if q == r])
+        d = pd.concat([x for (_, q), x in zip(tareas, trozos, strict=True) if q == r])
         tabla.append(dict(peso=r.peso, penalizacion=r.penalizacion, partidos=len(d), **puntuar(d, "p")))
     tabla = pd.DataFrame(tabla).sort_values("log_loss")
     tabla.to_parquet(GOLD / "backtest_afinado.parquet", index=False)

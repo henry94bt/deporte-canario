@@ -10,7 +10,7 @@ requires-python = ">=3.12"
 dependencies = ["duckdb>=1.4", "pandas>=2.2", "pyarrow>=17", "numpy>=2", "scipy>=1.14"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "ruff>=0.14"]
 graficos = ["playwright>=1.48"]
 
 [project.scripts]
@@ -22,3 +22,17 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+# Lambdas con nombre y la letra l: son fórmulas cortas y se leen mejor así.
+ignore = ["E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# Las funciones se usan dentro de la misma vuelta del bucle.
+"src/deporte_canario/backtest.py" = ["B023"]
+"src/deporte_canario/referencias.py" = ["B023"]

@@ -40,7 +40,7 @@ def proyectar(n_sim: int = N_SIM, semilla: int = 2026) -> tuple[pd.DataFrame, pd
     p, t = cargar(), CONFIG["general"]["temporada_actual"]
     liga = p[(p.temporada == t) & (p.competicion_id == "segunda")]
     parametros = modelo.Parametros(**json.loads(PARAMETROS.read_text(encoding="utf-8")))
-    division = dict(zip(*p.loc[p.temporada == t, ["local_id", "competicion_id"]].to_numpy().T))
+    division = dict(zip(*p.loc[p.temporada == t, ["local_id", "competicion_id"]].to_numpy().T, strict=True))
     a = modelo.ajustar(p[p.jugado], t, division, parametros)
     publicada = pd.read_parquet(SILVER / "clasificacion_publicada.parquet").query(
         "competicion_id == 'segunda' and temporada == @t").set_index("equipo_id").ajuste_puntos
@@ -53,13 +53,13 @@ def proyectar(n_sim: int = N_SIM, semilla: int = 2026) -> tuple[pd.DataFrame, pd
     for k, e in enumerate(eq):
         q = np.percentile(puntos[:, k], [5, 10, 25, 50, 75, 90, 95])
         filas.append(dict(equipo_id=e, puntos_esperados=puntos[:, k].mean(), puesto_medio=puesto[:, k].mean(),
-                          **{f"puntos_p{n:02d}": v for n, v in zip((5, 10, 25, 50, 75, 90, 95), q)},
+                          **{f"puntos_p{n:02d}": v for n, v in zip((5, 10, 25, 50, 75, 90, 95), q, strict=True)},
                           p_directo=directo[:, k].mean(), p_playoff=playoff[:, k].mean(),
                           p_ascenso=sube[:, k].mean(), p_descenso=(puesto[:, k] > len(eq) - 4).mean(),
                           simulaciones=n_sim, partidos_jugados=int(liga.jugado.sum())))
         for q_, c in enumerate(np.bincount(puesto[:, k], minlength=len(eq) + 1)[1:], 1):
             dist.append(dict(equipo_id=e, tipo="puesto", valor=q_, probabilidad=c / n_sim))
-        for v, c in zip(*np.unique(puntos[:, k], return_counts=True)):
+        for v, c in zip(*np.unique(puntos[:, k], return_counts=True), strict=True):
             dist.append(dict(equipo_id=e, tipo="puntos", valor=int(v), probabilidad=c / n_sim))
     _derbis(a, semilla)
     _fuerzas(a, liga, eq, sanciones, semilla)

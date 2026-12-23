@@ -10,7 +10,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from .config import BRONZE, CONFIG, RAIZ, etiqueta, log
 from .parseo import wikipedia_plantilla
@@ -67,7 +67,7 @@ class Manifiesto:
             return False
         ruta.parent.mkdir(parents=True, exist_ok=True)
         ruta.write_bytes(contenido)
-        ahora = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        ahora = datetime.now(UTC).isoformat(timespec="seconds")
         self.filas[clave] = dict(archivo=clave, extraido_utc=ahora, sha256=huella, **meta)
         return True
 
@@ -222,7 +222,7 @@ def ingerir_jugadores(m: Manifiesto) -> int:
         guardado[t] = dict(wikidata=e, **datos.get(e, dict(nacimiento=None, lugar=None, en_canarias=None)))
     contenido = json.dumps(guardado, ensure_ascii=False, indent=1, sort_keys=True).encode()
     return m.guardar(ruta, contenido, fuente="wikidata", url="https://query.wikidata.org/",
-                     version=datetime.now(timezone.utc).date().isoformat(), licencia="CC0-1.0")
+                     version=datetime.now(UTC).date().isoformat(), licencia="CC0-1.0")
 
 
 def ingerir(actualizar: bool = False) -> None:

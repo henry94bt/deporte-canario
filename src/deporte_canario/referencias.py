@@ -17,7 +17,7 @@ def elo(partidos: pd.DataFrame, k: float) -> tuple[dict, np.ndarray]:
     """Recorre los partidos por fecha. Devuelve la puntuación final y la diferencia previa a cada uno."""
     r, dif = {}, np.empty(len(partidos))
     d = partidos.sort_values(["fecha", "partido_id"])
-    for n, (comp, i, j, pl, pv) in enumerate(zip(d.competicion_id, d.local_id, d.visitante_id, d.pl, d.pv)):
+    for n, (comp, i, j, pl, pv) in enumerate(zip(d.competicion_id, d.local_id, d.visitante_id, d.pl, d.pv, strict=True)):
         ri, rj = r.get(i, INICIO[comp]), r.get(j, INICIO[comp])
         dif[n] = ri - rj
         # 65 puntos de ventaja de campo al actualizar; el logit estima la suya aparte.

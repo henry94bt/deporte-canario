@@ -105,8 +105,7 @@ def generar() -> None:
                    'el modelo acierta el puesto peor que alguna de las referencias sencillas.</p>' for f in pierde)
     pri = [t for t in ud if t["comp"] == "primera"]
     peor_fuera = min(pri, key=lambda t: t["fuera_ppp"])
-    v_casa, v_fuera = sum(t["casa_v"] for t in pri), sum(t["fuera_v"] for t in pri)
-    pj_casa, pj_fuera = sum(t["casa_pj"] for t in pri), sum(t["fuera_pj"] for t in pri)
+    v_fuera, pj_fuera = sum(t["fuera_v"] for t in pri), sum(t["fuera_pj"] for t in pri)
     with (RAIZ / "config" / "excepciones_calidad.csv").open(encoding="utf-8", newline="") as f:
         dudas = [r for r in csv.DictReader(f) if r["clave"].startswith("acb-")]
     pie = (f"Datos de la UD y del simulador al {f_ud}; de la Primera FEB, al {f_feb}. Datos derivados de Wikipedia "
@@ -309,7 +308,7 @@ def generar() -> None:
 <p>El peso de las temporadas y la penalización se eligieron con las ligas de 2012-13 a 2017-18. El error se midió después con las de 2018-19 a 2025-26. En cada momento, el modelo solo ve los partidos ya jugados en esa fecha. En la Segunda 2025-26, desde noviembre, esa fecha es la prevista en el calendario.</p>""", pie)
 
     pagina("fuentes.html", "Fuentes y limitaciones | Deporte canario",
-           "Qué fuentes se usan, con qué licencia, y cuáles se descartaron.", f"""
+           "Qué fuentes se usan, con qué licencia, y cuáles se descartaron.", """
 <h1>Fuentes y limitaciones</h1>
 <p class="entrada">Que un dato se pueda ver no significa que se pueda reutilizar. Aquí solo hay fuentes con licencia abierta.</p>
 <h2>Las que se usan</h2>

@@ -143,7 +143,7 @@ _SECCIONES_PLANTILLA = ("first-team squad", "first team squad", "first team", "s
 def wikipedia_plantilla(texto: str) -> list[str]:
     """Artículos enlazados en la plantilla del primer equipo. Excluye filial y cedidos."""
     trozos = re.split(r"\n(=+)\s*([^=\n]+?)\s*\1[^\n]*", "\n" + texto)
-    secciones = list(zip(trozos[2::3], trozos[3::3]))
+    secciones = list(zip(trozos[2::3], trozos[3::3], strict=True))
     for patron in (r"(?i)\{\{\s*(?:e?fs player|football squad player|extended football squad player)\b(.*)",
                    r'(?m)^\|.*?align="left"\s*\|(.*)$'):
         for titulo, cuerpo in secciones:
@@ -177,5 +177,5 @@ def wikipedia_medias_acb(texto: str) -> list[dict]:
             continue
         v = [re.sub(r"[^\d.\-−]", "", c).replace("−", "-") for c in celdas]
         filas.append(dict(jugador=f"{nombre[1]} {nombre[2]}".strip(),
-                          **{k: float(x) if x not in ("", "-") else None for k, x in zip(_ESTADISTICAS, v)}))
+                          **{k: float(x) if x not in ("", "-") else None for k, x in zip(_ESTADISTICAS, v, strict=True)}))
     return filas
