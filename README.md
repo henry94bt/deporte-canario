@@ -2,6 +2,8 @@
 
 La UD Las Palmas y el CB Gran Canaria en datos: de las fuentes abiertas a una web, pasando por una base DuckDB y un simulador de la clasificación con su error medido.
 
+**[Ver la web](https://henry94bt.github.io/deporte-canario/)**
+
 ![Portada: treinta años de la UD, temporada a temporada](docs/img/portada.png)
 
 **Hecho con:** Python, SQL, DuckDB, pandas, NumPy, SciPy, Parquet y pytest. La web es HTML, CSS y JavaScript sin dependencias.
